@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Algorithms Quiz - 50 Questions</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .quiz-container {
+            display: grid;
+            gap: 25px;
+        }
+
+        .question {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .question:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .topic-tag {
+            background: #ff6b6b;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .correct-answer {
+            background: #28a745;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .question-text {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 1.05em;
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .option {
+            padding: 15px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #e3f2fd;
+        }
+
+        .option.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        .option.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .option-letter {
+            font-weight: bold;
+            margin-right: 12px;
+            color: #667eea;
+            min-width: 20px;
+        }
+
+        .option-text {
+            flex: 1;
+        }
+
+        .explanation {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e8f5e8;
+            border-radius: 8px;
+            border-left: 3px solid #28a745;
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        .explanation-title {
+            font-weight: bold;
+            color: #155724;
+            margin-bottom: 8px;
+        }
+
+        .controls {
+            text-align: center;
+            margin: 40px 0 20px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        button:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .quiz-stats {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 1em;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .results {
+            text-align: center;
+            margin: 20px 0;
+            padding: 30px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .score {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .accuracy {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .topic-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .topic-score {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .topic-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .topic-accuracy {
+            color: #667eea;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .answer-key {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .answer-key.show {
+            display: block;
+        }
+
+        .answer-key-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        .answer-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .answer-item {
+            padding: 8px 12px;
+            background: white;
+            border-radius: 5px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+        }
+
+        .tricky-note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 0.9em;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Advanced Algorithms Quiz</h1>
+            <div class="subtitle">50 Challenging Questions - Graph Algorithms, DP, and String Processing</div>
+        </header>
+
+        <div class="quiz-stats">
+            <div>Progress: <span id="progress">0</span>/50</div>
+            <div>Correct: <span id="correctCount">0</span></div>
+            <div>Score: <span id="score">0</span>%</div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="quiz-container" id="quizContainer">
+            <!-- Questions will be loaded here -->
+        </div>
+
+        <div class="controls">
+            <button id="prevBtn" disabled>Previous</button>
+            <button id="nextBtn">Next Question</button>
+            <button id="submitBtn" style="display: none;">Submit Quiz</button>
+            <button id="showAnswersBtn">Show Answer Key</button>
+        </div>
+
+        <div class="answer-key" id="answerKey">
+            <div class="answer-key-title">Answer Key</div>
+            <div class="answer-list" id="answerList"></div>
+        </div>
+
+        <div class="results" id="results">
+            <div class="score" id="finalScore"></div>
+            <div class="accuracy" id="finalAccuracy"></div>
+            <div class="topic-breakdown" id="topicBreakdown"></div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data with emphasis on advanced topics
+        const quizData = [
+            // Strongly Connected Components and Topological Ordering
+            {
+                topic: "SCC & Topological Ordering",
+                question: "In Kosaraju's algorithm for SCC, why do we need two DFS passes?",
+                options: [
+                    "First pass finds finish times, second explores SCCs in reverse topological order",
+                    "First pass finds discovery times, second verifies SCC membership",
+                    "Both passes are identical but on original and reversed graphs",
+                    "First pass marks visited nodes, second computes SCC sizes"
+                ],
+                correct: 0,
+                explanation: "Kosaraju's algorithm uses first DFS to compute finishing times, then second DFS on transpose graph processes nodes in decreasing finish time order to reveal SCCs."
+            },
+            {
+                topic: "SCC & Topological Ordering",
+                question: "What is the key insight behind Tarjan's SCC algorithm?",
+                options: [
+                    "Uses low-link values to identify SCC roots",
+                    "Relies on topological sort of condensed graph",
+                    "Uses union-find to merge strongly connected components",
+                    "Performs BFS from each vertex to find reachability"
+                ],
+                correct: 0,
+                explanation: "Tarjan's algorithm maintains low-link values during DFS to identify when we've found the root of an SCC, using a stack to track current DFS path."
+            },
+            {
+                topic: "SCC & Topological Ordering", 
+                question: "In a DAG, shortest paths from a single source can be computed in:",
+                options: [
+                    "O(V + E) using topological sort",
+                    "O(V log V + E) using Dijkstra",
+                    "O(VE) using Bellman-Ford", 
+                    "All of the above but O(V + E) is optimal for DAGs"
+                ],
+                correct: 3,
+                explanation: "While all work, topological sort approach gives O(V + E) which is optimal for DAGs since we process each edge exactly once in topological order."
+            },
+            {
+                topic: "SCC & Topological Ordering",
+                question: "Which property guarantees that a directed graph has a topological ordering?",
+                options: [
+                    "The graph must be a DAG",
+                    "The graph must be strongly connected",
+                    "The graph must be bipartite",
+                    "The graph must have Eulerian path"
+                ],
+                correct: 0,
+                explanation: "Only Directed Acyclic Graphs (DAGs) have valid topological orderings. Cycles make topological ordering impossible."
+            },
+            {
+                topic: "SCC & Topological Ordering",
+                question: "What happens if we run topological sort on a graph with cycles?",
+                options: [
+                    "Algorithm detects cycle and terminates",
+                    "It produces an invalid ordering",
+                    "It may run indefinitely or crash",
+                    "Both 1 and 2 depending on implementation"
+                ],
+                correct: 3,
+                explanation: "Most topological sort implementations either detect cycles explicitly or produce invalid orderings when cycles exist."
+            },
+
+            // Dynamic Programming Patterns
+            {
+                topic: "Dynamic Programming",
+                question: "In the 'Longest Increasing Subsequence' DP solution, what does dp[i] represent?",
+                options: [
+                    "Length of LIS ending at position i",
+                    "Length of LIS starting from position i", 
+                    "The actual LIS sequence up to i",
+                    "Minimum element for LIS of length i"
+                ],
+                correct: 0,
+                explanation: "In standard LIS DP, dp[i] stores the length of the longest increasing subsequence that ends exactly at index i."
+            },
+            {
+                topic: "Dynamic Programming",
+                question: "What is the key difference between 0/1 knapsack and unbounded knapsack problems?",
+                options: [
+                    "In 0/1, items can be used at most once; in unbounded, items can be reused",
+                    "0/1 has weight constraints, unbounded has volume constraints",
+                    "0/1 maximizes value, unbounded minimizes weight",
+                    "They are essentially the same problem"
+                ],
+                correct: 0,
+                explanation: "0/1 knapsack: each item can be taken at most once. Unbounded knapsack: items can be taken multiple times."
+            },
+            {
+                topic: "Dynamic Programming",
+                question: "In tree DP, what technique helps avoid recomputation?",
+                options: [
+                    "Memoization of subtree results",
+                    "Euler tour representation",
+                    "Heavy-light decomposition",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Tree DP uses various techniques: memoization caches subtree results, Euler tour helps with certain queries, HLD optimizes path queries."
+            },
+            {
+                topic: "Dynamic Programming", 
+                question: "What is the time complexity of the partition-equal-subset-sum DP solution?",
+                options: [
+                    "O(n × sum)",
+                    "O(n²)",
+                    "O(2^n)",
+                    "O(n log n)"
+                ],
+                correct: 0,
+                explanation: "The DP solution uses a table of size n × sum, where sum is the total sum, giving O(n × sum) time complexity."
+            },
+            {
+                topic: "Dynamic Programming",
+                question: "Which DP pattern is used in 'Longest Common Subsequence'?",
+                options: [
+                    "Prefix/suffix matching with 2D table",
+                    "Sliding window optimization",
+                    "Bitmask DP for small n",
+                    "Divide and conquer with memoization"
+                ],
+                correct: 0,
+                explanation: "LCS uses a 2D DP table where dp[i][j] represents LCS of first i chars of string1 and first j chars of string2."
+            },
+
+            // String Algorithms I - KMP and Hashing
+            {
+                topic: "String Algorithms I",
+                question: "What is the purpose of the 'failure function' in KMP algorithm?",
+                options: [
+                    "Tells how many characters to skip when mismatch occurs",
+                    "Counts frequency of each character in pattern",
+                    "Stores hash values of pattern prefixes",
+                    "Marks positions where pattern matches text"
+                ],
+                correct: 0,
+                explanation: "The failure function (prefix function) tells us the longest proper prefix of pattern[0..i] that is also a suffix, allowing smart skips on mismatch."
+            },
+            {
+                topic: "String Algorithms I",
+                question: "In polynomial rolling hash, why do we use a large prime modulus?",
+                options: [
+                    "To reduce hash collisions and avoid overflow",
+                    "To make computation faster",
+                    "To support Unicode characters",
+                    "To enable parallel processing"
+                ],
+                correct: 0,
+                explanation: "Large prime modulus reduces collisions in hashing and prevents integer overflow during polynomial hash computation."
+            },
+            {
+                topic: "String Algorithms I",
+                question: "What is the worst-case time complexity of KMP algorithm?",
+                options: [
+                    "O(n + m) where n=text length, m=pattern length",
+                    "O(n × m) in worst case",
+                    "O(n log m) on average",
+                    "O(m²) for pattern preprocessing"
+                ],
+                correct: 0,
+                explanation: "KMP guarantees O(n + m) time in worst case due to intelligent skipping using failure function."
+            },
+            {
+                topic: "String Algorithms I",
+                question: "In Rabin-Karp algorithm, what is the main advantage over naive matching?",
+                options: [
+                    "Can skip many positions using rolling hash",
+                    "Works better with Unicode text",
+                    "Requires less memory",
+                    "Easier to implement"
+                ],
+                correct: 0,
+                explanation: "Rabin-Karp uses rolling hash to quickly eliminate positions where pattern cannot match, skipping many comparisons."
+            },
+            {
+                topic: "String Algorithms I",
+                question: "What problem can occur with polynomial rolling hash if modulus is poorly chosen?",
+                options: [
+                    "High collision rate making algorithm inefficient",
+                    "Integer overflow causing incorrect results",
+                    "Slow computation due to large number operations",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Poor modulus choice can lead to collisions, overflow issues, and performance problems in rolling hash implementations."
+            },
+
+            // String Algorithms II - Suffix Arrays, LCP, Aho-Corasick
+            {
+                topic: "String Algorithms II",
+                question: "What does the LCP array represent in suffix array context?",
+                options: [
+                    "Longest Common Prefix between consecutive suffixes in sorted order",
+                    "Longest Common Substring of the entire string",
+                    "Length of compressed suffix array",
+                    "Hash values for suffix comparisons"
+                ],
+                correct: 0,
+                explanation: "LCP[i] stores the length of the longest common prefix between the i-th and (i+1)-th suffixes in lexicographically sorted order."
+            },
+            {
+                topic: "String Algorithms II", 
+                question: "What is Kasai's algorithm used for?",
+                options: [
+                    "Constructing LCP array from suffix array in O(n) time",
+                    "Building suffix arrays in O(n log n) time",
+                    "Pattern matching in suffix trees",
+                    "Compressing suffix arrays"
+                ],
+                correct: 0,
+                explanation: "Kasai's algorithm efficiently constructs the LCP array from the suffix array in linear O(n) time."
+            },
+            {
+                topic: "String Algorithms II",
+                question: "In Aho-Corasick automaton, what do failure links represent?",
+                options: [
+                    "Longest proper suffix of current state that is prefix of some pattern",
+                    "Shortest path to accepting state",
+                    "Links to sibling states in trie",
+                    "Backward transitions for reverse matching"
+                ],
+                correct: 0,
+                explanation: "Failure links point to the longest proper suffix of the current state that is also a prefix of some pattern in the set."
+            },
+            {
+                topic: "String Algorithms II",
+                question: "What is the main advantage of suffix arrays over suffix trees?",
+                options: [
+                    "More space-efficient while maintaining similar functionality",
+                    "Faster construction time",
+                    "Easier to implement and debug",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Suffix arrays use less space, can be constructed efficiently, and are generally easier to work with than suffix trees."
+            },
+            {
+                topic: "String Algorithms II",
+                question: "In Aho-Corasick, what is the time complexity for searching multiple patterns?",
+                options: [
+                    "O(n + m + z) where n=text length, m=total pattern length, z=matches",
+                    "O(n × m) in worst case",
+                    "O(n log m) for n patterns",
+                    "O(m²) for pattern set preprocessing"
+                ],
+                correct: 0,
+                explanation: "Aho-Corasick searches all patterns in O(n + m + z) time, where z is total number of matches found."
+            },
+
+            // More advanced and tricky questions
+            {
+                topic: "SCC & Topological Ordering",
+                question: "What is the condensation graph of a directed graph?",
+                options: [
+                    "DAG where each node represents an SCC of original graph",
+                    "Graph with minimum number of edges preserving connectivity",
+                    "Transitive closure of the original graph",
+                    "Graph with strongly connected components merged"
+                ],
+                correct: 0,
+                explanation: "The condensation graph is a DAG where each node represents one strongly connected component, with edges between SCCs that were connected in original graph."
+            },
+            {
+                topic: "Dynamic Programming",
+                question: "In 'Edit Distance' DP, what does the transition dp[i][j] = dp[i-1][j-1] represent?",
+                options: [
+                    "Characters match, no operation needed",
+                    "Substitution operation required",
+                    "Insertion into first string",
+                    "Deletion from first string"
+                ],
+                correct: 0,
+                explanation: "When characters match, we can simply move to the next characters in both strings without increasing edit distance."
+            },
+            {
+                topic: "String Algorithms I",
+                question: "What is a potential issue with naive implementation of polynomial rolling hash?",
+                options: [
+                    "Hash collisions leading to false positives",
+                    "Integer overflow on large strings",
+                    "Poor performance with certain input patterns",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Naive implementations can suffer from collisions, overflow, and performance issues that need careful handling."
+            },
+            {
+                topic: "String Algorithms II",
+                question: "How can we find the longest common substring of two strings using suffix arrays?",
+                options: [
+                    "Concatenate strings with separator, build suffix array and LCP, find maximum LCP between suffixes from different strings",
+                    "Build suffix array for each string separately and compare",
+                    "Use sliding window on both strings simultaneously",
+                    "Apply KMP algorithm repeatedly"
+                ],
+                correct: 0,
+                explanation: "The standard approach concatenates strings with unique separator, then finds the maximum LCP value where the two suffixes come from different original strings."
+            },
+            {
+                topic: "SCC & Topological Ordering",
+                question: "In a DAG with negative edge weights, which algorithm finds shortest paths?",
+                options: [
+                    "Topological sort followed by relaxation in sorted order",
+                    "Dijkstra's algorithm with priority queue",
+                    "Bellman-Ford with V-1 iterations",
+                    "Both 1 and 3 work, but 1 is more efficient"
+                ],
+                correct: 3,
+                explanation: "Both work, but topological sort approach gives O(V + E) time which is optimal for DAGs, even with negative weights (no negative cycles in DAGs)."
+            },
+
+            // Additional challenging questions
+            {
+                topic: "Dynamic Programming",
+                question: "What is the 'state space' in tree DP for counting valid tree colorings?",
+                options: [
+                    "dp[u][color] = number of valid colorings for subtree rooted at u with u colored 'color'",
+                    "dp[u] = best coloring for entire tree",
+                    "dp[color] = count of nodes with that color",
+                    "No DP needed, use greedy approach"
+                ],
+                correct: 0,
+                explanation: "Tree coloring DP typically uses state dp[u][color] representing solutions for subtree with root u having specific color, with transitions considering child constraints."
+            },
+            {
+                topic: "String Algorithms I",
+                question: "Why might KMP be preferred over Boyer-Moore for certain applications?",
+                options: [
+                    "KMP guarantees linear worst-case time, Boyer-Moore doesn't",
+                    "KMP works better with small alphabets",
+                    "KMP requires less preprocessing",
+                    "All of the above"
+                ],
+                correct: 0,
+                explanation: "While Boyer-Moore is often faster in practice, KMP provides guaranteed O(n+m) worst-case time which matters in real-time systems."
+            },
+            {
+                topic: "String Algorithms II",
+                question: "What is the significance of the 'suffix link' in suffix tree construction?",
+                options: [
+                    "Allows efficient online construction in O(n) time",
+                    "Connects suffixes for faster pattern matching",
+                    "Helps in compact representation of the tree",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Suffix links are crucial for Ukkonen's algorithm enabling O(n) construction and also help in efficient pattern matching and compact storage."
+            },
+            {
+                topic: "SCC & Topological Ordering",
+                question: "How many strongly connected components can a DAG have at maximum?",
+                options: [
+                    "V (each vertex is its own SCC)",
+                    "V/2 components maximum",
+                    "⌈V/2⌉ components for even V",
+                    "Depends on the number of edges"
+                ],
+                correct: 0,
+                explanation: "In a DAG, by definition there are no cycles, so each vertex forms its own strongly connected component, giving maximum V SCCs."
+            },
+            {
+                topic: "Dynamic Programming",
+                question: "In 'Matrix Chain Multiplication' DP, what does m[i][j] represent?",
+                options: [
+                    "Minimum number of scalar multiplications for matrices i through j",
+                    "Maximum product of matrix dimensions",
+                    "The optimal split point for multiplication",
+                    "The resulting matrix dimensions"
+                ],
+                correct: 0,
+                explanation: "m[i][j] stores the minimum number of scalar multiplications needed to compute the product of matrices from i to j inclusive."
+            },
+
+            // Final set of advanced questions
+            {
+                topic: "String Algorithms II",
+                question: "What problem does the Aho-Corasick automaton solve that simple trie cannot?",
+                options: [
+                    "Efficient multiple pattern matching with failure links for partial matches",
+                    "Faster single pattern matching",
+                    "Better memory utilization for large patterns",
+                    "Support for regular expressions"
+                ],
+                correct: 0,
+                explanation: "Aho-Corasick extends trie with failure links to efficiently handle cases where a pattern is a suffix of another pattern being matched."
+            },
+            {
+                topic: "SCC & Topological Ordering",
+                question: "What is the relationship between topological order and finish times in DFS?",
+                options: [
+                    "Topological order is reverse of DFS finish times in DAG",
+                    "Topological order matches DFS discovery times",
+                    "Finish times are irrelevant for topological sort",
+                    "Topological order is the order of SCC processing"
+                ],
+                correct: 0,
+                explanation: "In a DAG, if we do DFS, the topological order is the reverse of the finishing times - nodes that finish later come earlier in topological order."
+            },
+            {
+                topic: "Dynamic Programming",
+                question: "What makes 'Tree DP' different from linear sequence DP?",
+                options: [
+                    "DP states are computed recursively on tree structure using DFS",
+                    "We need to consider parent-child relationships in transitions",
+                    "The DP table is organized by tree nodes rather than indices",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Tree DP uses tree traversal, considers hierarchical relationships, and organizes states around tree nodes rather than linear sequences."
+            },
+            {
+                topic: "String Algorithms I",
+                question: "In KMP, what is the time complexity to build the failure function?",
+                options: [
+                    "O(m) where m is pattern length",
+                    "O(m²) in worst case",
+                    "O(m log m) using binary search",
+                    "O(n) where n is text length"
+                ],
+                correct: 0,
+                explanation: "The failure function (prefix function) can be built in O(m) time using a clever iterative approach that resembles the KMP search itself."
+            },
+            {
+                topic: "String Algorithms II",
+                question: "What information does the suffix array provide that suffix tree doesn't directly give?",
+                options: [
+                    "Direct lexicographic ordering of all suffixes",
+                    "Faster pattern matching for some queries",
+                    "More compact representation",
+                    "All of the above"
+                ],
+                correct: 0,
+                explanation: "Suffix array explicitly stores the lexicographic order of all suffixes, which is implicit in suffix tree structure but not directly available."
+            },
+
+            // Last questions with subtle traps
+            {
+                topic: "SCC & Topological Ordering",
+                question: "Can a graph with cycles have a topological ordering if we ignore the cycles?",
+                options: [
+                    "No, topological ordering requires acyclic graph",
+                    "Yes, if we remove cycle edges temporarily",
+                    "Yes, for the condensation graph",
+                    "Both 2 and 3 are conceptually valid but 1 is formally correct"
+                ],
+                correct: 3,
+                explanation: "While formally topological ordering requires DAG, we can conceptually think of topological order for condensation graph or by ignoring cycles, but strictly speaking answer 1 is correct."
+            },
+            {
+                topic: "Dynamic Programming",
+                question: "In 'Longest Palindromic Subsequence' DP, what is the recurrence relation?",
+                options: [
+                    "dp[i][j] = 2 + dp[i+1][j-1] if s[i]==s[j], else max(dp[i+1][j], dp[i][j-1])",
+                    "dp[i] = max palindrome ending at i",
+                    "dp[i][j] = 1 if i==j, else 0",
+                    "Use Manacher's algorithm instead of DP"
+                ],
+                correct: 0,
+                explanation: "The standard LPS DP uses dp[i][j] for substring s[i..j], with the recurrence considering whether endpoints match or not."
+            },
+            {
+                topic: "String Algorithms I",
+                question: "What is a key advantage of double hashing in Rabin-Karp?",
+                options: [
+                    "Reduces probability of spurious matches",
+                    "Makes algorithm deterministic",
+                    "Eliminates need for modulus operation",
+                    "Allows larger pattern sizes"
+                ],
+                correct: 0,
+                explanation: "Using two different hash functions with different moduli dramatically reduces the probability of hash collisions and spurious matches."
+            },
+            {
+                topic: "String Algorithms II",
+                question: "In suffix array construction, what is the purpose of radix sort?",
+                options: [
+                    "Efficiently sort suffixes by their prefixes in O(n) time per phase",
+                    "Handle large alphabet sizes efficiently",
+                    "Both 1 and 2",
+                    "Radix sort is not used in suffix array construction"
+                ],
+                correct: 2,
+                explanation: "Radix sort allows efficient sorting of suffixes by their prefixes and can handle large alphabets, making it suitable for suffix array construction algorithms like DC3 or SA-IS."
+            },
+            {
+                topic: "Dynamic Programming",
+                question: "What is the space-optimized version of 0/1 knapsack DP?",
+                options: [
+                    "Use 1D array and iterate backwards to avoid overwriting",
+                    "Use two alternating 1D arrays",
+                    "Both approaches work",
+                    "Space optimization is not possible for 0/1 knapsack"
+                ],
+                correct: 2,
+                explanation: "Both using single array with backward iteration and using two alternating arrays are valid space optimization techniques for 0/1 knapsack."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = new Array(50).fill(null);
+        let showExplanations = false;
+
+        function initializeQuiz() {
+            renderQuestion();
+            updateProgress();
+        }
+
+        function renderQuestion() {
+            const container = document.getElementById('quizContainer');
+            const question = quizData[currentQuestion];
+            
+            container.innerHTML = `
+                <div class="question">
+                    <div class="question-header">
+                        <div>
+                            <div class="question-number">Question ${currentQuestion + 1}/50</div>
+                            <div class="topic-tag">${question.topic}</div>
+                        </div>
+                        ${userAnswers[currentQuestion] !== null ? `
+                            <div class="correct-answer">
+                                Correct: ${String.fromCharCode(65 + question.correct)}
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="question-text">${question.question}</div>
+                    ${question.tricky ? `<div class="tricky-note">⚠️ Tricky question - think carefully!</div>` : ''}
+                    <div class="options">
+                        ${question.options.map((option, index) => `
+                            <div class="option 
+                                ${userAnswers[currentQuestion] === index ? 'selected' : ''} 
+                                ${showExplanations && index === question.correct ? 'correct' : ''}
+                                ${showExplanations && userAnswers[currentQuestion] === index && index !== question.correct ? 'incorrect' : ''}"
+                                onclick="selectOption(${index})">
+                                <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                                <div class="option-text">${option}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    ${showExplanations ? `
+                        <div class="explanation show">
+                            <div class="explanation-title">Explanation:</div>
+                            ${question.explanation}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').style.display = currentQuestion === 49 ? 'none' : 'inline-block';
+            document.getElementById('submitBtn').style.display = currentQuestion === 49 ? 'inline-block' : 'none';
+        }
+
+        function selectOption(optionIndex) {
+            userAnswers[currentQuestion] = optionIndex;
+            showExplanations = true;
+            renderQuestion();
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const progress = userAnswers.filter(answer => answer !== null).length;
+            const correct = userAnswers.filter((answer, index) => 
+                answer === quizData[index].correct
+            ).length;
+            const score = progress > 0 ? Math.round((correct / progress) * 100) : 0;
+            
+            document.getElementById('progress').textContent = progress;
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('score').textContent = score;
+            document.getElementById('progressFill').style.width = `${(progress / 50) * 100}%`;
+        }
+
+        function showAnswerKey() {
+            const answerList = document.getElementById('answerList');
+            answerList.innerHTML = quizData.map((question, index) => `
+                <div class="answer-item">
+                    Q${index + 1}: ${String.fromCharCode(65 + question.correct)}
+                </div>
+            `).join('');
+            
+            document.getElementById('answerKey').classList.toggle('show');
+        }
+
+        function showResults() {
+            const correctAnswers = userAnswers.filter((answer, index) => 
+                answer === quizData[index].correct
+            ).length;
+            
+            const accuracy = Math.round((correctAnswers / 50) * 100);
+            
+            document.getElementById('finalScore').textContent = `${correctAnswers}/50 Correct`;
+            document.getElementById('finalAccuracy').textContent = `${accuracy}% Accuracy`;
+            
+            // Calculate topic-wise scores
+            const topicScores = {};
+            quizData.forEach((question, index) => {
+                const topic = question.topic;
+                if (!topicScores[topic]) {
+                    topicScores[topic] = { correct: 0, total: 0 };
+                }
+                topicScores[topic].total++;
+                if (userAnswers[index] === question.correct) {
+                    topicScores[topic].correct++;
+                }
+            });
+            
+            const topicBreakdown = document.getElementById('topicBreakdown');
+            topicBreakdown.innerHTML = Object.entries(topicScores).map(([topic, score]) => `
+                <div class="topic-score">
+                    <div class="topic-name">${topic}</div>
+                    <div class="topic-accuracy">${Math.round((score.correct / score.total) * 100)}%</div>
+                    <div>${score.correct}/${score.total}</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('results').classList.add('show');
+        }
+
+        // Event listeners
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showExplanations = false;
+                renderQuestion();
+            }
+        });
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (currentQuestion < 49) {
+                currentQuestion++;
+                showExplanations = false;
+                renderQuestion();
+            }
+        });
+
+        document.getElementById('submitBtn').addEventListener('click', showResults);
+        document.getElementById('showAnswersBtn').addEventListener('click', showAnswerKey);
+
+        // Initialize quiz
+        initializeQuiz();
+    </script>
+</body>
+</html>

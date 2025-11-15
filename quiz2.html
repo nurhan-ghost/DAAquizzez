@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<title>20‑Question Algo Drag & Drop Quiz</title>
+<style>
+  body { font-family: sans-serif; padding: 16px; }
+  .q { margin-bottom: 16px; }
+  .slot, .opt {
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid #444;
+    margin: 4px;
+    cursor: grab;
+    min-width: 200px;
+  }
+  .slot { background: #fafafa; }
+  .opt { background: #e6f0ff; }
+</style>
+</head>
+<body>
+<h2>Algorithms Drag & Drop Quiz (20 Questions)</h2>
+<p>Drag the correct answer into each blank.</p>
+<script>
+function allowDrop(ev){ev.preventDefault();}
+function drag(ev){ev.dataTransfer.setData("text", ev.target.id);} 
+function drop(ev){ev.preventDefault(); var data=ev.dataTransfer.getData("text"); ev.target.appendChild(document.getElementById(data));}
+</script>
+
+<!-- Q1 dfsTranspose snippet -->
+<div class="q">
+<b>1. Fill DFS Transpose:</b><br>
+<code>visited[v] = true;<br>comp.add(v);<br>for(int w : gT.adj[v]) if(!visited[w]) ____ ;</code><br>
+<div id="slot1" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+</div>
+
+<!-- Q2 DAG longest path init -->
+<div class="q"><b>2.</b> <div id="slot2" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+
+<!-- Q3 invert weight -->
+<div class="q"><b>3.</b> <div id="slot3" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+
+<!-- Q4 DFS topo postorder -->
+<div class="q"><b>4.</b> <div id="slot4" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+
+<!-- Q5 DAG shortest relax -->
+<div class="q"><b>5.</b> <div id="slot5" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+
+<!-- Q6 transpose -->
+<div class="q"><b>6.</b> <div id="slot6" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+
+<!-- Q7 Tarjan pop -->
+<div class="q"><b>7.</b> <div id="slot7" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+
+<!-- Q8 Kahn indegree -->
+<div class="q"><b>8.</b> <div id="slot8" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+
+<!-- Q9 DFS Toposort order -->
+<div class="q"><b>9. DFS Toposort Order:</b> (1→ mark, 2→ recurse, 3→ push, 4→ reverse)
+<div id="slot9a" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+<div id="slot9b" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+<div id="slot9c" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+<div id="slot9d" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+
+<!-- Q10 Condensation match (just slots) -->
+<div class="q"><b>10.</b>
+<div id="slot10a" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+<div id="slot10b" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+<div id="slot10c" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+<div id="slot10d" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+
+<!-- Q11 BFS/DFS topo mapping -->
+<div class="q"><b>11.</b> <div id="slot11" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+
+<!-- Q12 (placeholder) -->
+<div class="q"><b>12.</b> <div id="slot12" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+
+<!-- Q13 SCC match -->
+<div class="q"><b>13.</b> <div id="slot13" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+
+<!-- Q14 (placeholder) -->
+<div class="q"><b>14.</b> <div id="slot14" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+
+<!-- Q15 Kosaraju order -->
+<div class="q"><b>15. Kosaraju order:</b>
+<div id="slot15a" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+<div id="slot15b" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+<div id="slot15c" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+<div id="slot15d" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+
+<!-- Q16 Tarjan low -->
+<div class="q"><b>16.</b> <div id="slot16" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+
+<!-- Q17 Condensed graph build -->
+<div class="q"><b>17.</b> <div id="slot17" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+
+<!-- Q18 fillOrder -->
+<div class="q"><b>18.</b> <div id="slot18" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+
+<!-- Q19 path reconstruct -->
+<div class="q"><b>19.</b> <div id="slot19" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+
+<!-- Q20 DAG longest path theory -->
+<div class="q"><b>20.</b> <div id="slot20" class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div></div>
+
+<!-- Options pool (minimal) -->
+<h3>Options</h3>
+<div id="opt1" class="opt" draggable="true" ondragstart="drag(event)">dfsTranspose(w, visited, gT, comp)</div>
+<div id="opt2" class="opt" draggable="true" ondragstart="drag(event)">Arrays.fill(best, Long.MIN_VALUE)</div>
+<div id="opt3" class="opt" draggable="true" ondragstart="drag(event)">e.setWeight(-e.weight())</div>
+<div id="opt4" class="opt" draggable="true" ondragstart="drag(event)">order.add(v)</div>
+<div id="opt5" class="opt" draggable="true" ondragstart="drag(event)">if(dist[v]!=INF && dist[v]+e.w<dist[w])</div>
+<div id="opt6" class="opt" draggable="true" ondragstart="drag(event)">gT.addEdge(v,u)</div>
+<div id="opt7" class="opt" draggable="true" ondragstart="drag(event)">if(low[v]==index[v])</div>
+<div id="opt8" class="opt" draggable="true" ondragstart="drag(event)">indeg[w]--;</div>
+<div id="opt9" class="opt" draggable="true" ondragstart="drag(event)">Mark→Recurse→Push→Reverse</div>
+<div id="opt10" class="opt" draggable="true" ondragstart="drag(event)">SCC = mutual reach</div>
+<div id="opt11" class="opt" draggable="true" ondragstart="drag(event)">DFS stack vs BFS indegree</div>
+<div id="opt15" class="opt" draggable="true" ondragstart="drag(event)">DFS→Transpose→Order→DFS</div>
+<div id="opt16" class="opt" draggable="true" ondragstart="drag(event)">low[v]=min(low[v],low[w])</div>
+<div id="opt17" class="opt" draggable="true" ondragstart="drag(event)">addEdge(cu,cv)</div>
+<div id="opt18" class="opt" draggable="true" ondragstart="drag(event)">fillOrder(w)</div>
+<div id="opt19" class="opt" draggable="true" ondragstart="drag(event)">for(v=t;v!=-1;v=parent[v])</div>
+<div id="opt20" class="opt" draggable="true" ondragstart="drag(event)">DP on topo order</div>
+
+</body>
+</html>

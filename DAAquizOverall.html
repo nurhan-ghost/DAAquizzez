@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithms Quiz - 50 Questions</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .quiz-container {
+            display: grid;
+            gap: 25px;
+        }
+
+        .question {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .question:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .correct-answer {
+            background: #28a745;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .question-text {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 1.05em;
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .option {
+            padding: 15px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #e3f2fd;
+        }
+
+        .option.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        .option.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .option-letter {
+            font-weight: bold;
+            margin-right: 12px;
+            color: #667eea;
+            min-width: 20px;
+        }
+
+        .option-text {
+            flex: 1;
+        }
+
+        .explanation {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e8f5e8;
+            border-radius: 8px;
+            border-left: 3px solid #28a745;
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        .explanation-title {
+            font-weight: bold;
+            color: #155724;
+            margin-bottom: 8px;
+        }
+
+        .controls {
+            text-align: center;
+            margin: 40px 0 20px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        button:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .quiz-stats {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 1em;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .results {
+            text-align: center;
+            margin: 20px 0;
+            padding: 30px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .score {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .accuracy {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .topic-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .topic-score {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .topic-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .topic-accuracy {
+            color: #667eea;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .answer-key {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .answer-key.show {
+            display: block;
+        }
+
+        .answer-key-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        .answer-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .answer-item {
+            padding: 8px 12px;
+            background: white;
+            border-radius: 5px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Algorithms Design & Analysis Quiz</h1>
+            <div class="subtitle">50 Questions - Test Your Algorithm Knowledge</div>
+        </header>
+
+        <div class="quiz-stats">
+            <div>Progress: <span id="progress">0</span>/50</div>
+            <div>Correct: <span id="correctCount">0</span></div>
+            <div>Score: <span id="score">0</span>%</div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="quiz-container" id="quizContainer">
+            <!-- Questions will be loaded here -->
+        </div>
+
+        <div class="controls">
+            <button id="prevBtn" disabled>Previous</button>
+            <button id="nextBtn">Next Question</button>
+            <button id="submitBtn" style="display: none;">Submit Quiz</button>
+            <button id="showAnswersBtn">Show Answer Key</button>
+        </div>
+
+        <div class="answer-key" id="answerKey">
+            <div class="answer-key-title">Answer Key</div>
+            <div class="answer-list" id="answerList"></div>
+        </div>
+
+        <div class="results" id="results">
+            <div class="score" id="finalScore"></div>
+            <div class="accuracy" id="finalAccuracy"></div>
+            <div class="topic-breakdown" id="topicBreakdown"></div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data
+        const quizData = [
+            {
+                question: "What is the main advantage of amortized analysis?",
+                options: [
+                    "It smooths irregular costs over sequences of operations",
+                    "It measures the worst possible case for a single operation", 
+                    "It provides a probabilistic time estimate",
+                    "It always shows the average execution time"
+                ],
+                correct: 0,
+                explanation: "Amortized analysis averages the cost of expensive operations over a sequence, showing that while some operations may be costly, the average cost per operation is low."
+            },
+            {
+                question: "Which strategy is best for DFS on a graph with ~10^6 vertices in Java?",
+                options: [
+                    "Recursion (recursive call)",
+                    "Use ThreadLocal stack", 
+                    "Explicit stack (iterative) to control memory",
+                    "Use Stream API"
+                ],
+                correct: 2,
+                explanation: "For large graphs, recursion can cause StackOverflowError. Using an explicit stack (iterative approach) provides better memory control and avoids stack overflow issues."
+            },
+            {
+                question: "Which amortized method simply divides total cost by number of operations?",
+                options: [
+                    "Aggregate method",
+                    "Potential method",
+                    "Accounting method", 
+                    "Divide and conquer method"
+                ],
+                correct: 0,
+                explanation: "The aggregate method sums the total cost of all operations and divides by the number of operations to find the average cost per operation."
+            },
+            {
+                question: "For which sequence of operations is the potential method most natural?",
+                options: [
+                    "Doubling and shrinking dynamic arrays",
+                    "Sequential extractions from a heap", 
+                    "Merge sorting",
+                    "Searching in a sorted array"
+                ],
+                correct: 0,
+                explanation: "Dynamic arrays (ArrayList growth/shrink behavior) are the classic example where potential method fits perfectly - it stores 'potential energy' during cheap operations and spends it during expensive resizes."
+            },
+            {
+                question: "If T(n) = 2T(n/2) + O(1), what is the asymptotic complexity by Master theorem?",
+                options: [
+                    "O(n)",
+                    "O(n log n)", 
+                    "O(log n)",
+                    "O(n²)"
+                ],
+                correct: 0,
+                explanation: "Using Master Theorem: a=2, b=2, f(n)=O(1). Since n^log_b(a) = n^1 = n dominates f(n), case 1 applies giving O(n)."
+            },
+            {
+                question: "What is the correct loop invariant for insertion sort at iteration i?",
+                options: [
+                    "A[0..i-1] is sorted and contains the same elements",
+                    "A[i..n-1] is sorted",
+                    "Elements A[0..i] are in increasing order and A[i+1..] are untouched",
+                    "All elements of A are equal"
+                ],
+                correct: 0,
+                explanation: "Insertion sort maintains that the subarray A[0..i-1] is always sorted and contains the original elements from that range."
+            },
+            {
+                question: "What is an example of empirical validation of an algorithm?",
+                options: [
+                    "Correctness proof",
+                    "Amortized analysis", 
+                    "Analysis by Master theorem",
+                    "Measuring execution time on inputs of different sizes"
+                ],
+                correct: 3,
+                explanation: "Empirical validation involves experimental measurement of performance on actual inputs, as opposed to theoretical analysis."
+            },
+            {
+                question: "What is the time complexity of binary search?",
+                options: [
+                    "O(n)",
+                    "O(n log n)", 
+                    "O(1)",
+                    "O(log n)"
+                ],
+                correct: 3,
+                explanation: "Binary search halves the search space each iteration, leading to logarithmic time complexity O(log n)."
+            },
+            {
+                question: "What steps are typically required to prove loop correctness?",
+                options: [
+                    "Show only the final result",
+                    "Show that the invariant can be violated", 
+                    "Initialization, invariant preservation, and termination argument",
+                    "Runtime estimation"
+                ],
+                correct: 2,
+                explanation: "Loop correctness requires: 1) Initialization - invariant true before first iteration, 2) Maintenance - invariant preserved by each iteration, 3) Termination - loop ends with desired result."
+            },
+            {
+                question: "Why might QuickSort's empirical performance differ from Θ(n log n)?",
+                options: [
+                    "Because QuickSort is always O(n²)",
+                    "The compiler corrupted the code", 
+                    "Partitioning depends on input distribution and pivot selection",
+                    "Due to cache issues only"
+                ],
+                correct: 2,
+                explanation: "QuickSort's performance depends heavily on pivot selection and input distribution. Poor pivots can lead to O(n²) behavior in practice."
+            },
+            {
+                question: "How does Robin Hood hashing differ from simple linear probing?",
+                options: [
+                    "It aims to equalize probe distances between elements",
+                    "It uses double hashing", 
+                    "It never collides",
+                    "It always uses random order"
+                ],
+                correct: 0,
+                explanation: "Robin Hood hashing tries to keep all probe distances as equal as possible by 'stealing' positions from elements with shorter probe distances."
+            },
+            {
+                question: "In recursion trees, when work dominates at lower levels, what is this regime called?",
+                options: [
+                    "Top-dominated",
+                    "Balanced", 
+                    "Bottom-dominated",
+                    "Leaf-dominated"
+                ],
+                correct: 2,
+                explanation: "When most work happens at the lower levels of the recursion tree, it's called bottom-dominated."
+            },
+            {
+                question: "Which asymptotic notation means 'won't be worse than this, for large n'?",
+                options: [
+                    "Big-O",
+                    "Omega", 
+                    "Theta",
+                    "Little-o"
+                ],
+                correct: 0,
+                explanation: "Big-O describes the upper bound - the algorithm won't perform worse than this bound for sufficiently large n."
+            },
+            {
+                question: "Which empirical effects can cause runtime deviations from theory?",
+                options: [
+                    "Only branch prediction",
+                    "Only constants and overhead", 
+                    "Only cache effects",
+                    "All of the above (branch prediction, constants, cache, etc.)"
+                ],
+                correct: 3,
+                explanation: "Real-world performance is affected by many factors including branch prediction, constant factors, cache behavior, memory hierarchy, and compiler optimizations."
+            },
+            {
+                question: "Why are tombstones needed in open addressing?",
+                options: [
+                    "To mark a deleted slot so searches continue correctly",
+                    "To reduce collisions", 
+                    "To speed up insertions",
+                    "To reduce GC load"
+                ],
+                correct: 0,
+                explanation: "Tombstones mark deleted slots so that searches can continue past them to find elements that were inserted later in the probe sequence."
+            },
+            {
+                question: "What factor limits maximum recursion depth on JVM?",
+                options: [
+                    "Amount of available physical memory",
+                    "Thread stack size (-Xss)", 
+                    "JDK version",
+                    "Heap size (-Xmx)"
+                ],
+                correct: 1,
+                explanation: "The thread stack size (-Xss parameter) determines how deep the recursion can go before StackOverflowError occurs."
+            },
+            {
+                question: "A Trie node typically represents:",
+                options: [
+                    "One character or symbol",
+                    "A whole word", 
+                    "A list of all words",
+                    "Hash value of a word"
+                ],
+                correct: 0,
+                explanation: "Each Trie node represents a single character, and the path from root to a node spells out a prefix or complete word."
+            },
+            {
+                question: "What does 'amortized O(1)' mean for dynamic arrays?",
+                options: [
+                    "Most operations are fast, occasionally expensive due to resize",
+                    "All operations are always O(1)", 
+                    "It means worst case O(n)",
+                    "It means arithmetic average time is O(1)"
+                ],
+                correct: 0,
+                explanation: "Amortized O(1) means that while most operations take constant time, occasional expensive operations (like resizing) are averaged out to give constant time per operation over a sequence."
+            },
+            {
+                question: "For recursion T(n) = T(n-1) + O(1), what is the asymptotic solution?",
+                options: [
+                    "O(n)",
+                    "O(log n)", 
+                    "O(n log n)",
+                    "O(2^n)"
+                ],
+                correct: 0,
+                explanation: "This recurrence unwinds to T(n) = T(1) + (n-1)*O(1) = O(n), giving linear time complexity."
+            },
+            {
+                question: "Why mix hash before masking in power-of-two sized tables?",
+                options: [
+                    "Because low bits of raw hash are often biased and poorly distributed",
+                    "Because masking gives random bits", 
+                    "Because the microprocessor requires it",
+                    "None of the above"
+                ],
+                correct: 0,
+                explanation: "Low bits of raw hash codes are often poorly distributed. Mixing (like XOR-shift operations) improves distribution before using modulo or bitmask operations."
+            },
+            {
+                question: "What is the 'accounting' method used for in amortized analysis?",
+                options: [
+                    "Assigns 'credits' to fast operations to cover future expensive ones",
+                    "Divides total cost by number of operations", 
+                    "Computes exact time of each operation",
+                    "Used only for sorting"
+                ],
+                correct: 0,
+                explanation: "The accounting method assigns 'credits' to cheap operations that can be used to 'pay for' expensive operations later in the sequence."
+            },
+            {
+                question: "Which is a correct example of worst case for QuickSort with simple pivot selection?",
+                options: [
+                    "Random array",
+                    "Array with duplicate elements", 
+                    "Already sorted array (bad pivot)",
+                    "Uniformly shuffled"
+                ],
+                correct: 2,
+                explanation: "With simple pivot selection (like always choosing first element), an already sorted array creates maximally unbalanced partitions, leading to O(n²) performance."
+            },
+            {
+                question: "How to best implement deep tree traversal in Java to avoid StackOverflow?",
+                options: [
+                    "Recursively without limits",
+                    "Use own stack (iterative)", 
+                    "Use Reflection",
+                    "Increase heap size (-Xmx)"
+                ],
+                correct: 1,
+                correct: 1,
+                explanation: "Using an explicit stack (iterative approach) avoids recursion depth limits and provides better control over memory usage."
+            },
+            {
+                question: "Which operations typically have amortized O(1) in dynamic array?",
+                options: [
+                    "append/push (adding to end) when doubling size",
+                    "deletion at arbitrary location", 
+                    "insertion in the middle always",
+                    "random access always O(n)"
+                ],
+                correct: 0,
+                explanation: "Appending to the end of a dynamic array has amortized O(1) time because the cost of occasional resizing is spread over many cheap append operations."
+            },
+            {
+                question: "Which is an example of empirical validation of sorting stability?",
+                options: [
+                    "Running sort on data with equal keys and checking relative order",
+                    "Formal proof of stability", 
+                    "Evaluation by Master theorem",
+                    "Worst-case analysis"
+                ],
+                correct: 0,
+                explanation: "Empirical validation of stability involves testing with inputs containing equal keys and verifying that their relative order is preserved after sorting."
+            },
+            {
+                question: "What does 'tombstone' do besides marking a deleted slot?",
+                options: [
+                    "Reduces load factor",
+                    "Immediately frees memory", 
+                    "Allows further searches not to break when colliding",
+                    "Makes insert O(1) always"
+                ],
+                correct: 2,
+                explanation: "Tombstones ensure that search operations continue past deleted slots to find elements that may be located further in the probe sequence."
+            },
+            {
+                question: "What is a loop invariant in proofs?",
+                options: [
+                    "A property true before each iteration",
+                    "Estimation of loop execution time", 
+                    "Random order of iterations",
+                    "Final result after the loop"
+                ],
+                correct: 0,
+                explanation: "A loop invariant is a condition that is true before each iteration of the loop and helps prove the algorithm's correctness."
+            },
+            {
+                question: "What kind of problems are convenient to check empirically?",
+                options: [
+                    "Theoretical proofs",
+                    "Performance and behavior on real inputs", 
+                    "Syntax errors",
+                    "Logical invariants"
+                ],
+                correct: 1,
+                explanation: "Empirical methods are best suited for evaluating real-world performance, scalability, and practical behavior on actual inputs."
+            },
+            {
+                question: "If in recursion the problem size doesn't decrease, what happens?",
+                options: [
+                    "It quickly terminates",
+                    "It gets optimized by compiler", 
+                    "Possible infinite recursion or no termination",
+                    "Program gives correct result faster"
+                ],
+                correct: 2,
+                explanation: "If recursion doesn't make progress toward a base case (problem size doesn't decrease), it may result in infinite recursion or failure to terminate."
+            },
+            {
+                question: "What does it mean that a problem is 'bottom-dominated' in recursion tree?",
+                options: [
+                    "Main work at root level",
+                    "Main work at lower (leaf) levels", 
+                    "Work evenly across all levels",
+                    "No work dominates"
+                ],
+                correct: 1,
+                explanation: "Bottom-dominated means most computational work occurs at the lowest levels (leaves) of the recursion tree."
+            },
+            {
+                question: "Which method is often used to reduce worst-case probability in QuickSort?",
+                options: [
+                    "Randomized pivot selection",
+                    "Always use first element", 
+                    "Order array before sorting",
+                    "Never change pivot"
+                ],
+                correct: 0,
+                explanation: "Randomized pivot selection makes worst-case behavior unlikely by ensuring that pivot choice isn't adversarial to the input distribution."
+            },
+            {
+                question: "What is 'probe distance' in the context of open addressing?",
+                options: [
+                    "Number of steps/cells an element has moved from its ideal position",
+                    "Hash table size", 
+                    "Number of collisions over table lifetime",
+                    "Number of entries in table"
+                ],
+                correct: 0,
+                explanation: "Probe distance measures how far an element is from its ideal hash position, indicating the cost of collisions."
+            },
+            {
+                question: "Which is an 'empirical' test for graph search algorithm?",
+                options: [
+                    "Proof of traversal correctness",
+                    "Measuring execution time on large real graphs", 
+                    "Analysis by Master theorem",
+                    "Comparing lexicographic orders"
+                ],
+                correct: 1,
+                explanation: "Empirical testing involves practical measurements like timing the algorithm on real-world graph instances."
+            },
+            {
+                question: "Which is a characteristic example of bottom-dominated recursion?",
+                options: [
+                    "Merge Sort, where many small calls at bottom sum up",
+                    "Finding maximum in array", 
+                    "T(n)=T(n-1)+O(1)",
+                    "Constant-time recursion"
+                ],
+                correct: 0,
+                explanation: "Merge Sort is bottom-dominated because the base cases at the leaves contribute significantly to the total work through many small merge operations."
+            },
+            {
+                question: "Which method helps reduce bias in hashing with power-of-two table length?",
+                options: [
+                    "Reducing table size",
+                    "Increasing load factor", 
+                    "Mixing bits before masking",
+                    "Using only high bits"
+                ],
+                correct: 2,
+                explanation: "Bit mixing (like XOR-shift operations) before applying the bitmask helps distribute keys more evenly across buckets."
+            },
+            {
+                question: "What causes real time to differ on different machines running same algorithm?",
+                options: [
+                    "Algorithm code changes by itself",
+                    "Hardware factors: caches, branch predictor, CPU frequencies, etc.", 
+                    "Memory marking by programmer",
+                    "Nothing affects it"
+                ],
+                correct: 1,
+                explanation: "Hardware differences like cache sizes, branch prediction capabilities, CPU architecture, and clock speeds cause performance variations."
+            },
+            {
+                question: "What does 'aggregate method' mean in amortized analysis?",
+                options: [
+                    "Sum total cost of all operations and divide by their number",
+                    "Use only potential for estimation", 
+                    "Analyze only worst case",
+                    "Divide operation into subprocesses"
+                ],
+                correct: 0,
+                explanation: "The aggregate method computes the total cost for a sequence of operations and divides by the number of operations to find average cost."
+            },
+            {
+                question: "Which invariant is useful when proving binary search correctness?",
+                options: [
+                    "Array changes statically",
+                    "First element is always less than target", 
+                    "Target element, if exists, lies between low and high",
+                    "Array has only positive numbers"
+                ],
+                correct: 2,
+                explanation: "The key invariant for binary search is that if the target exists in the array, it must be within the current search range [low, high]."
+            },
+            {
+                question: "Which is a typical worst-case example for algorithm sensitive to data layout?",
+                options: [
+                    "Already sorted array for QuickSort with bad pivot",
+                    "Random array for QuickSort with good pivot", 
+                    "Nested loops only",
+                    "None of the above"
+                ],
+                correct: 0,
+                explanation: "QuickSort with poor pivot selection performs worst on already sorted or reverse-sorted arrays due to maximally unbalanced partitions."
+            },
+            {
+                question: "What does Robin Hood hashing do when new element has smaller probe distance?",
+                options: [
+                    "Skips insertion",
+                    "Swaps elements: 'steals' position from less distant one", 
+                    "Increases table size",
+                    "Always uses another hash"
+                ],
+                correct: 1,
+                explanation: "Robin Hood hashing may swap the new element with an existing element that has a shorter probe distance to equalize probe lengths."
+            },
+            {
+                question: "Which is an example invariant for insertion sort?",
+                options: [
+                    "Left part is already sorted",
+                    "Right part contains only maximum elements", 
+                    "All elements are equal",
+                    "Each element is in its final position"
+                ],
+                correct: 0,
+                explanation: "Insertion sort maintains that the left portion of the array (already processed) is always sorted."
+            },
+            {
+                question: "Which approach reduces StackOverflow probability at large recursion depths?",
+                options: [
+                    "Use tail recursion in Java without compiler optimization",
+                    "Rewrite recursion into iterative form with explicit stack", 
+                    "Split task into smaller classes",
+                    "Use synchronized"
+                ],
+                correct: 1,
+                explanation: "Converting recursion to iteration with an explicit stack avoids JVM stack size limitations and prevents StackOverflowError."
+            },
+            {
+                question: "What typically fixes amortized O(1) for ArrayList end insertions?",
+                options: [
+                    "Most insertions O(1), rare resizes are more expensive",
+                    "All insertions O(n)", 
+                    "Insertions always O(log n)",
+                    "Insertions depend on GC"
+                ],
+                correct: 0,
+                explanation: "The geometric resizing strategy (usually doubling) ensures that expensive resize operations are rare enough to give amortized constant time."
+            },
+            {
+                question: "Which is an example of empirical measurement for hash table?",
+                options: [
+                    "Proof of uniform distribution",
+                    "Symbolic analysis", 
+                    "Measuring average probe sequence length on real keys",
+                    "Manual code review"
+                ],
+                correct: 2,
+                explanation: "Empirical measurement of hash table performance involves practical metrics like average probe sequence length with real-world key distributions."
+            },
+            {
+                question: "What does 'worst-case' mean in algorithms?",
+                options: [
+                    "Worst possible behavior in time/memory",
+                    "Average behavior", 
+                    "Best behavior",
+                    "Empirical measurement"
+                ],
+                correct: 0,
+                explanation: "Worst-case analysis considers the maximum possible time or space required for any input of size n."
+            },
+            {
+                question: "What is 'theta' notation?",
+                options: [
+                    "Upper bound",
+                    "Exact asymptotic bound (both upper and lower)", 
+                    "Lower bound",
+                    "Informal estimate"
+                ],
+                correct: 1,
+                explanation: "Theta notation describes tight bounds - both an upper and lower bound, giving the exact asymptotic growth rate."
+            },
+            {
+                question: "Which approach helps when testing sorting algorithm cache performance?",
+                options: [
+                    "Run on data selected by length and access pattern, measure time/cache metrics",
+                    "Formal proof", 
+                    "Measure only comparison count",
+                    "Use small tests only"
+                ],
+                correct: 0,
+                explanation: "Cache performance testing requires careful selection of input sizes and patterns that reveal cache behavior, along with appropriate measurement tools."
+            },
+            {
+                question: "Why sometimes use explicit stack instead of recursion?",
+                options: [
+                    "Because recursion is always slower",
+                    "To avoid StackOverflow and have memory control", 
+                    "Because iterative code is easier to write",
+                    "To improve branch prediction"
+                ],
+                correct: 1,
+                explanation: "Explicit stacks provide control over memory usage and avoid recursion depth limits, making them more robust for deep traversals."
+            },
+            {
+                question: "Which describes 'divide and conquer' approach?",
+                options: [
+                    "Divide problem into subproblems, solve them, combine solutions",
+                    "Always solve problem iteratively", 
+                    "Use greedy algorithm",
+                    "Estimate only constants"
+                ],
+                correct: 0,
+                explanation: "Divide and conquer involves: 1) dividing problem into smaller subproblems, 2) solving subproblems recursively, 3) combining solutions."
+            },
+            {
+                question: "What is typically checked in empirical test of open addressing hash table?",
+                options: [
+                    "Only theoretical complexity",
+                    "Only operation correctness without measurements", 
+                    "Average probe sequence length, load factor impact, and deletion behavior",
+                    "Number of code lines"
+                ],
+                correct: 2,
+                explanation: "Empirical testing of hash tables focuses on practical performance metrics like probe sequence lengths and behavior under different load factors and deletion patterns."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = new Array(50).fill(null);
+        let showExplanations = false;
+
+        function initializeQuiz() {
+            renderQuestion();
+            updateProgress();
+        }
+
+        function renderQuestion() {
+            const container = document.getElementById('quizContainer');
+            const question = quizData[currentQuestion];
+            
+            container.innerHTML = `
+                <div class="question">
+                    <div class="question-header">
+                        <div class="question-number">Question ${currentQuestion + 1}/50</div>
+                        ${userAnswers[currentQuestion] !== null ? `
+                            <div class="correct-answer">
+                                Correct: ${String.fromCharCode(65 + question.correct)}
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">
+                        ${question.options.map((option, index) => `
+                            <div class="option 
+                                ${userAnswers[currentQuestion] === index ? 'selected' : ''} 
+                                ${showExplanations && index === question.correct ? 'correct' : ''}
+                                ${showExplanations && userAnswers[currentQuestion] === index && index !== question.correct ? 'incorrect' : ''}"
+                                onclick="selectOption(${index})">
+                                <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                                <div class="option-text">${option}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    ${showExplanations ? `
+                        <div class="explanation show">
+                            <div class="explanation-title">Explanation:</div>
+                            ${question.explanation}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').style.display = currentQuestion === 49 ? 'none' : 'inline-block';
+            document.getElementById('submitBtn').style.display = currentQuestion === 49 ? 'inline-block' : 'none';
+        }
+
+        function selectOption(optionIndex) {
+            userAnswers[currentQuestion] = optionIndex;
+            showExplanations = true;
+            renderQuestion();
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const progress = userAnswers.filter(answer => answer !== null).length;
+            const correct = userAnswers.filter((answer, index) => 
+                answer === quizData[index].correct
+            ).length;
+            const score = progress > 0 ? Math.round((correct / progress) * 100) : 0;
+            
+            document.getElementById('progress').textContent = progress;
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('score').textContent = score;
+            document.getElementById('progressFill').style.width = `${(progress / 50) * 100}%`;
+        }
+
+        function showAnswerKey() {
+            const answerList = document.getElementById('answerList');
+            answerList.innerHTML = quizData.map((question, index) => `
+                <div class="answer-item">
+                    Q${index + 1}: ${String.fromCharCode(65 + question.correct)}
+                </div>
+            `).join('');
+            
+            document.getElementById('answerKey').classList.toggle('show');
+        }
+
+        function showResults() {
+            const correctAnswers = userAnswers.filter((answer, index) => 
+                answer === quizData[index].correct
+            ).length;
+            
+            const accuracy = Math.round((correctAnswers / 50) * 100);
+            
+            document.getElementById('finalScore').textContent = `${correctAnswers}/50 Correct`;
+            document.getElementById('finalAccuracy').textContent = `${accuracy}% Accuracy`;
+            
+            document.getElementById('results').classList.add('show');
+        }
+
+        // Event listeners
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showExplanations = false;
+                renderQuestion();
+            }
+        });
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (currentQuestion < 49) {
+                currentQuestion++;
+                showExplanations = false;
+                renderQuestion();
+            }
+        });
+
+        document.getElementById('submitBtn').addEventListener('click', showResults);
+        document.getElementById('showAnswersBtn').addEventListener('click', showAnswerKey);
+
+        // Initialize quiz
+        initializeQuiz();
+    </script>
+</body>
+</html>

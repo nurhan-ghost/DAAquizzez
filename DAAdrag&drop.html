@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm Code Completion - Drag & Drop</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .code-section, .elements-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            flex: 1;
+            min-width: 300px;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .code-block {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            min-height: 200px;
+        }
+
+        .drop-zone {
+            display: inline-block;
+            min-width: 120px;
+            height: 30px;
+            border: 2px dashed #667eea;
+            border-radius: 5px;
+            margin: 0 5px;
+            vertical-align: middle;
+            background: #f0f4ff;
+            text-align: center;
+            line-height: 30px;
+            color: #666;
+        }
+
+        .drag-element {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 8px;
+            cursor: grab;
+            display: inline-block;
+            user-select: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        .drag-element:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .drag-element.dragging {
+            opacity: 0.5;
+            transform: scale(0.95);
+        }
+
+        .correct {
+            border-color: #28a745 !important;
+            background: #d4edda !important;
+            color: #155724 !important;
+        }
+
+        .incorrect {
+            border-color: #dc3545 !important;
+            background: #f8d7da !important;
+            color: #721c24 !important;
+        }
+
+        .controls {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .feedback {
+            text-align: center;
+            margin: 20px 0;
+            font-weight: bold;
+            font-size: 18px;
+            min-height: 30px;
+        }
+
+        .success {
+            color: #28a745;
+        }
+
+        .error {
+            color: #dc3545;
+        }
+
+        .line-number {
+            color: #666;
+            margin-right: 10px;
+            user-select: none;
+        }
+
+        .code-line {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Algorithm Code Completion - Drag & Drop</h1>
+    
+    <div class="container">
+        <div class="code-section">
+            <h2>Recursive Sum Algorithm</h2>
+            <div class="code-block" id="codeBlock1">
+                <!-- Code will be inserted by JavaScript -->
+            </div>
+
+            <h2>Memoized Fibonacci</h2>
+            <div class="code-block" id="codeBlock2">
+                <!-- Code will be inserted by JavaScript -->
+            </div>
+        </div>
+
+        <div class="elements-section">
+            <h2>Code Elements</h2>
+            <div id="dragElements">
+                <!-- Drag elements will be inserted by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="checkBtn">Check Answers</button>
+        <button id="resetBtn">Reset</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <script>
+        // Code templates with gaps
+        const codeTemplates = {
+            sumRecursive: [
+                {text: "public static long sum(int[] arr, int start, int end) {", type: "code"},
+                {text: "    if (start == end) {", type: "code"},
+                {text: "        return arr[start];", type: "code"},
+                {text: "    }", type: "code"},
+                {text: "    int mid = ", type: "code"},
+                {text: "", type: "gap", correct: "(start + end) >>> 1"},
+                {text: ";", type: "code"},
+                {text: "    long left = ", type: "code"},
+                {text: "", type: "gap", correct: "sum(arr, start, mid)"},
+                {text: ";", type: "code"},
+                {text: "    long right = ", type: "code"},
+                {text: "", type: "gap", correct: "sum(arr, mid + 1, end)"},
+                {text: ";", type: "code"},
+                {text: "    return ", type: "code"},
+                {text: "", type: "gap", correct: "left + right"},
+                {text: ";", type: "code"},
+                {text: "}", type: "code"}
+            ],
+            fibonacci: [
+                {text: "public static long fib(int n, long[] fibNums) {", type: "code"},
+                {text: "    if (n == 0 || n == 1) {", type: "code"},
+                {text: "        return n;", type: "code"},
+                {text: "    }", type: "code"},
+                {text: "    if (", type: "code"},
+                {text: "", type: "gap", correct: "fibNums[n] != -1"},
+                {text: ") {", type: "code"},
+                {text: "        return fibNums[n];", type: "code"},
+                {text: "    }", type: "code"},
+                {text: "    return fibNums[n] = ", type: "code"},
+                {text: "", type: "gap", correct: "fib(n - 1, fibNums) + fib(n - 2, fibNums)"},
+                {text: ";", type: "code"},
+                {text: "}", type: "code"}
+            ]
+        };
+
+        // All available drag elements
+        const dragElements = [
+            "(start + end) >>> 1",
+            "sum(arr, start, mid)",
+            "sum(arr, mid + 1, end)",
+            "left + right",
+            "fibNums[n] != -1",
+            "fib(n - 1, fibNums) + fib(n - 2, fibNums)",
+            "start + end",
+            "arr[mid]",
+            "fib(n - 1) + fib(n - 2)",
+            "left * right"
+        ];
+
+        let currentDraggedElement = null;
+
+        function initializeCodeBlocks() {
+            // Render first code block (Recursive Sum)
+            const codeBlock1 = document.getElementById('codeBlock1');
+            renderCodeBlock(codeBlock1, codeTemplates.sumRecursive, 'sum');
+
+            // Render second code block (Fibonacci)
+            const codeBlock2 = document.getElementById('codeBlock2');
+            renderCodeBlock(codeBlock2, codeTemplates.fibonacci, 'fib');
+
+            // Render drag elements
+            const dragContainer = document.getElementById('dragElements');
+            dragElements.forEach(element => {
+                const dragEl = document.createElement('div');
+                dragEl.className = 'drag-element';
+                dragEl.textContent = element;
+                dragEl.draggable = true;
+                
+                dragEl.addEventListener('dragstart', (e) => {
+                    currentDraggedElement = element;
+                    dragEl.classList.add('dragging');
+                    e.dataTransfer.setData('text/plain', element);
+                });
+
+                dragEl.addEventListener('dragend', () => {
+                    dragEl.classList.remove('dragging');
+                    currentDraggedElement = null;
+                });
+
+                dragContainer.appendChild(dragEl);
+            });
+        }
+
+        function renderCodeBlock(container, template, prefix) {
+            container.innerHTML = '';
+            
+            template.forEach((line, index) => {
+                const lineDiv = document.createElement('div');
+                lineDiv.className = 'code-line';
+                
+                const numberSpan = document.createElement('span');
+                numberSpan.className = 'line-number';
+                numberSpan.textContent = (index + 1).toString().padStart(2, '0');
+                lineDiv.appendChild(numberSpan);
+
+                if (line.type === 'code') {
+                    const codeSpan = document.createElement('span');
+                    codeSpan.textContent = line.text;
+                    lineDiv.appendChild(codeSpan);
+                } else if (line.type === 'gap') {
+                    const gapSpan = document.createElement('span');
+                    gapSpan.className = 'drop-zone';
+                    gapSpan.dataset.correct = line.correct;
+                    gapSpan.dataset.id = `${prefix}_${index}`;
+                    gapSpan.textContent = '_________';
+                    
+                    gapSpan.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        gapSpan.style.background = '#e3f2fd';
+                    });
+
+                    gapSpan.addEventListener('dragleave', () => {
+                        gapSpan.style.background = '#f0f4ff';
+                    });
+
+                    gapSpan.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        gapSpan.style.background = '#f0f4ff';
+                        
+                        if (currentDraggedElement) {
+                            gapSpan.textContent = currentDraggedElement;
+                            gapSpan.dataset.value = currentDraggedElement;
+                        }
+                    });
+
+                    lineDiv.appendChild(gapSpan);
+                }
+                
+                container.appendChild(lineDiv);
+            });
+        }
+
+        function checkAnswers() {
+            const feedback = document.getElementById('feedback');
+            let allCorrect = true;
+            let correctCount = 0;
+            let totalGaps = 0;
+
+            // Check all drop zones
+            document.querySelectorAll('.drop-zone').forEach(zone => {
+                totalGaps++;
+                const userValue = zone.dataset.value;
+                const correctValue = zone.dataset.correct;
+
+                if (userValue === correctValue) {
+                    zone.classList.remove('incorrect');
+                    zone.classList.add('correct');
+                    correctCount++;
+                } else {
+                    zone.classList.remove('correct');
+                    zone.classList.add('incorrect');
+                    allCorrect = false;
+                }
+            });
+
+            // Show feedback
+            if (allCorrect && totalGaps > 0) {
+                feedback.textContent = `🎉 Excellent! All ${correctCount} answers are correct!`;
+                feedback.className = 'feedback success';
+            } else if (correctCount > 0) {
+                feedback.textContent = `You got ${correctCount} out of ${totalGaps} correct. Keep trying!`;
+                feedback.className = 'feedback error';
+            } else {
+                feedback.textContent = 'Try dragging some code elements to the empty spots!';
+                feedback.className = 'feedback error';
+            }
+        }
+
+        function resetAll() {
+            document.querySelectorAll('.drop-zone').forEach(zone => {
+                zone.textContent = '_________';
+                zone.classList.remove('correct', 'incorrect');
+                delete zone.dataset.value;
+            });
+            
+            document.getElementById('feedback').textContent = '';
+            document.getElementById('feedback').className = 'feedback';
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeCodeBlocks();
+            
+            document.getElementById('checkBtn').addEventListener('click', checkAnswers);
+            document.getElementById('resetBtn').addEventListener('click', resetAll);
+
+            // Prevent default drag behaviors
+            document.addEventListener('dragover', (e) => e.preventDefault());
+            document.addEventListener('drop', (e) => e.preventDefault());
+        });
+    </script>
+</body>
+</html>

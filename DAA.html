@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Algorithms — Practice Test (50 questions)</title>
+  <style>
+    body{font-family:Inter,Segoe UI,Arial;margin:24px;background:#f7f8fb;color:#111}
+    .container{max-width:900px;margin:0 auto;background:#fff;padding:24px;border-radius:12px;box-shadow:0 6px 24px rgba(20,30,60,0.08)}
+    h1{font-size:22px;margin-bottom:6px}
+    p.lead{color:#556;padding-bottom:12px}
+    .q{margin:16px 0;padding:12px;border-radius:8px;background:#fcfdff;border:1px solid #eef2fb}
+    .opts{margin-top:8px}
+    label.option{display:block;padding:8px;border-radius:6px;cursor:pointer}
+    input[type=radio]{margin-right:8px}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    button{padding:8px 12px;border-radius:8px;border:0;background:#2b6df6;color:#fff;cursor:pointer}
+    button.secondary{background:#6574cd}
+    .results{margin-top:16px;padding:12px;border-radius:8px;background:#f3f8ff;border:1px solid #e1e9ff}
+    .correct{color:green}
+    .wrong{color:#c62828}
+    .small{font-size:13px;color:#5b6b85}
+    footer{margin-top:18px;font-size:13px;color:#6b7280}
+    .answer-key{margin-top:12px}
+    .hidden{display:none}
+    .highlight-correct { background-color: #e8f5e8; border-color: #4caf50; }
+    .highlight-wrong { background-color: #ffebee; border-color: #f44336; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Algorithms — Practice Test (50 questions)</h1>
+    <p class="lead">Choose one option per question. Click "Check" to get results. You can show answers.</p>
+
+    <form id="quiz">
+
+<!-- Question template: data-answer holds correct option letter -->
+
+<!-- 1 -->
+<div class="q" data-answer="a">
+  <div><strong>1.</strong> What is the main advantage of amortized analysis?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q1" value="a">a) It smooths out irregular costs over a sequence of operations</label>
+    <label class="option"><input type="radio" name="q1" value="b">b) It measures the worst possible case for a single operation</label>
+    <label class="option"><input type="radio" name="q1" value="c">c) It provides a probabilistic time estimate</label>
+    <label class="option"><input type="radio" name="q1" value="d">d) It always shows the average execution time</label>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="q" data-answer="c">
+  <div><strong>2.</strong> Which strategy is best for DFS on a graph with ~10^6 vertices in Java?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q2" value="a">a) Recursion (recursive call)</label>
+    <label class="option"><input type="radio" name="q2" value="b">b) Use ThreadLocal stack</label>
+    <label class="option"><input type="radio" name="q2" value="c">c) Explicit stack (iterative) for memory control</label>
+    <label class="option"><input type="radio" name="q2" value="d">d) Use Stream API</label>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="q" data-answer="a">
+  <div><strong>3.</strong> Which amortized method simply divides the total cost by the number of operations?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q3" value="a">a) Aggregate method</label>
+    <label class="option"><input type="radio" name="q3" value="b">b) Potential method</label>
+    <label class="option"><input type="radio" name="q3" value="c">c) Accounting method</label>
+    <label class="option"><input type="radio" name="q3" value="d">d) Divide and conquer method</label>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="q" data-answer="a">
+  <div><strong>4.</strong> For which sequence of operations is the potential method most natural?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q4" value="a">a) Doubling and shrinking dynamic arrays</label>
+    <label class="option"><input type="radio" name="q4" value="b">b) Sequential extractions from a heap</label>
+    <label class="option"><input type="radio" name="q4" value="c">c) Merge sorting</label>
+    <label class="option"><input type="radio" name="q4" value="d">d) Searching in a sorted array</label>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="q" data-answer="a">
+  <div><strong>5.</strong> If T(n) = 2T(n/2) + O(1), what is the asymptotic complexity by Master theorem?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q5" value="a">a) O(n)</label>
+    <label class="option"><input type="radio" name="q5" value="b">b) O(n log n)</label>
+    <label class="option"><input type="radio" name="q5" value="c">c) O(log n)</label>
+    <label class="option"><input type="radio" name="q5" value="d">d) O(n^2)</label>
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="q" data-answer="a">
+  <div><strong>6.</strong> Correct loop invariant for insertion sort at iteration i:</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q6" value="a">a) A[0..i-1] is sorted and contains the same elements</label>
+    <label class="option"><input type="radio" name="q6" value="b">b) A[i..n-1] is sorted</label>
+    <label class="option"><input type="radio" name="q6" value="c">c) Elements A[0..i] are in increasing order and A[i+1..] are untouched</label>
+    <label class="option"><input type="radio" name="q6" value="d">d) All elements of A are equal</label>
+  </div>
+</div>
+
+<!-- 7 -->
+<div class="q" data-answer="d">
+  <div><strong>7.</strong> What is an example of empirical validation of an algorithm?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q7" value="a">a) Correctness proof</label>
+    <label class="option"><input type="radio" name="q7" value="b">b) Amortized analysis</label>
+    <label class="option"><input type="radio" name="q7" value="c">c) Analysis by Master theorem</label>
+    <label class="option"><input type="radio" name="q7" value="d">d) Measuring execution time on inputs of different sizes</label>
+  </div>
+</div>
+
+<!-- 8 -->
+<div class="q" data-answer="d">
+  <div><strong>8.</strong> What is the complexity of binary search?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q8" value="a">a) O(n)</label>
+    <label class="option"><input type="radio" name="q8" value="b">b) O(n log n)</label>
+    <label class="option"><input type="radio" name="q8" value="c">c) O(1)</label>
+    <label class="option"><input type="radio" name="q8" value="d">d) O(log n)</label>
+  </div>
+</div>
+
+<!-- 9 -->
+<div class="q" data-answer="c">
+  <div><strong>9.</strong> What steps are typically required to prove loop correctness?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q9" value="a">a) Show only the final result</label>
+    <label class="option"><input type="radio" name="q9" value="b">b) Show that the invariant can be violated</label>
+    <label class="option"><input type="radio" name="q9" value="c">c) Initialization, invariant preservation, and termination argument</label>
+    <label class="option"><input type="radio" name="q9" value="d">d) Runtime estimation</label>
+  </div>
+</div>
+
+<!-- 10 -->
+<div class="q" data-answer="c">
+  <div><strong>10.</strong> Why might QuickSort's empirical performance differ from Θ(n log n)?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q10" value="a">a) Because QuickSort is always O(n^2)</label>
+    <label class="option"><input type="radio" name="q10" value="b">b) The compiler corrupted the code</label>
+    <label class="option"><input type="radio" name="q10" value="c">c) Partitioning depends on input distribution and pivot selection</label>
+    <label class="option"><input type="radio" name="q10" value="d">d) Due to cache issues only</label>
+  </div>
+</div>
+
+<!-- 11 -->
+<div class="q" data-answer="a">
+  <div><strong>11.</strong> How does Robin Hood hashing differ from simple linear probing?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q11" value="a">a) It aims to equalize probe distances between elements</label>
+    <label class="option"><input type="radio" name="q11" value="b">b) It uses double hashing</label>
+    <label class="option"><input type="radio" name="q11" value="c">c) It never collides</label>
+    <label class="option"><input type="radio" name="q11" value="d">d) It always uses random order</label>
+  </div>
+</div>
+
+<!-- 12 -->
+<div class="q" data-answer="c">
+  <div><strong>12.</strong> In recursion trees, when work dominates at the lower levels, what is this regime called?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q12" value="a">a) Top-dominated</label>
+    <label class="option"><input type="radio" name="q12" value="b">b) Balanced</label>
+    <label class="option"><input type="radio" name="q12" value="c">c) Bottom-dominated</label>
+    <label class="option"><input type="radio" name="q12" value="d">d) Leaf-dominated</label>
+  </div>
+</div>
+
+<!-- 13 -->
+<div class="q" data-answer="a">
+  <div><strong>13.</strong> Which asymptotic notation means "won't be worse than this, for large n"?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q13" value="a">a) Big-O</label>
+    <label class="option"><input type="radio" name="q13" value="b">b) Omega</label>
+    <label class="option"><input type="radio" name="q13" value="c">c) Theta</label>
+    <label class="option"><input type="radio" name="q13" value="d">d) Little-o</label>
+  </div>
+</div>
+
+<!-- 14 -->
+<div class="q" data-answer="d">
+  <div><strong>14.</strong> Which empirical effects can cause deviations of runtime from theory?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q14" value="a">a) Only branch prediction</label>
+    <label class="option"><input type="radio" name="q14" value="b">b) Only constants and overhead</label>
+    <label class="option"><input type="radio" name="q14" value="c">c) Only cache effects</label>
+    <label class="option"><input type="radio" name="q14" value="d">d) All of the above (branch prediction, constants, cache, etc.)</label>
+  </div>
+</div>
+
+<!-- 15 -->
+<div class="q" data-answer="a">
+  <div><strong>15.</strong> Why are tombstones needed in open addressing?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q15" value="a">a) To mark a deleted slot so searches continue correctly</label>
+    <label class="option"><input type="radio" name="q15" value="b">b) To reduce collisions</label>
+    <label class="option"><input type="radio" name="q15" value="c">c) To speed up insertions</label>
+    <label class="option"><input type="radio" name="q15" value="d">d) To reduce GC load</label>
+  </div>
+</div>
+
+<!-- 16 -->
+<div class="q" data-answer="b">
+  <div><strong>16.</strong> What factor limits the maximum recursion depth on JVM?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q16" value="a">a) Amount of available physical memory</label>
+    <label class="option"><input type="radio" name="q16" value="b">b) Thread stack size (-Xss)</label>
+    <label class="option"><input type="radio" name="q16" value="c">c) JDK version</label>
+    <label class="option"><input type="radio" name="q16" value="d">d) Heap size (-Xmx)</label>
+  </div>
+</div>
+
+<!-- 17 -->
+<div class="q" data-answer="a">
+  <div><strong>17.</strong> A Trie node typically represents:</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q17" value="a">a) One character or symbol</label>
+    <label class="option"><input type="radio" name="q17" value="b">b) A whole word</label>
+    <label class="option"><input type="radio" name="q17" value="c">c) A list of all words</label>
+    <label class="option"><input type="radio" name="q17" value="d">d) Hash value of a word</label>
+  </div>
+</div>
+
+<!-- 18 -->
+<div class="q" data-answer="a">
+  <div><strong>18.</strong> What does "amortized O(1)" mean for dynamic arrays?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q18" value="a">a) Most operations are fast, occasionally expensive due to resize</label>
+    <label class="option"><input type="radio" name="q18" value="b">b) All operations are always O(1)</label>
+    <label class="option"><input type="radio" name="q18" value="c">c) It means worst case O(n)</label>
+    <label class="option"><input type="radio" name="q18" value="d">d) It means arithmetic average time is O(1)</label>
+  </div>
+</div>
+
+<!-- 19 -->
+<div class="q" data-answer="a">
+  <div><strong>19.</strong> For recursion T(n)=T(n-1)+O(1), what is the asymptotic solution?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q19" value="a">a) O(n)</label>
+    <label class="option"><input type="radio" name="q19" value="b">b) O(log n)</label>
+    <label class="option"><input type="radio" name="q19" value="c">c) O(n log n)</label>
+    <label class="option"><input type="radio" name="q19" value="d">d) O(2^n)</label>
+  </div>
+</div>
+
+<!-- 20 -->
+<div class="q" data-answer="a">
+  <div><strong>20.</strong> Why mix hash before masking in power-of-two sized tables?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q20" value="a">a) Because low bits of raw hash are often biased and poorly distributed</label>
+    <label class="option"><input type="radio" name="q20" value="b">b) Because masking gives random bits</label>
+    <label class="option"><input type="radio" name="q20" value="c">c) Because the microprocessor requires it</label>
+    <label class="option"><input type="radio" name="q20" value="d">d) None of the above</label>
+  </div>
+</div>
+
+<!-- 21 -->
+<div class="q" data-answer="a">
+  <div><strong>21.</strong> What is the "accounting" method used for in amortized analysis?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q21" value="a">a) Assigns "credits" to fast operations to cover future expensive ones</label>
+    <label class="option"><input type="radio" name="q21" value="b">b) Divides total cost by number of operations</label>
+    <label class="option"><input type="radio" name="q21" value="c">c) Computes exact time of each operation</label>
+    <label class="option"><input type="radio" name="q21" value="d">d) Used only for sorting</label>
+  </div>
+</div>
+
+<!-- 22 -->
+<div class="q" data-answer="c">
+  <div><strong>22.</strong> Which option is a correct example of worst case for QuickSort with simple pivot selection?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q22" value="a">a) Random array</label>
+    <label class="option"><input type="radio" name="q22" value="b">b) Array with duplicate elements</label>
+    <label class="option"><input type="radio" name="q22" value="c">c) Already sorted array (bad pivot)</label>
+    <label class="option"><input type="radio" name="q22" value="d">d) Uniformly shuffled</label>
+  </div>
+</div>
+
+<!-- 23 -->
+<div class="q" data-answer="b">
+  <div><strong>23.</strong> How to best implement deep tree traversal in Java to avoid StackOverflow?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q23" value="a">a) Recursively without limits</label>
+    <label class="option"><input type="radio" name="q23" value="b">b) Use own stack (iterative)</label>
+    <label class="option"><input type="radio" name="q23" value="c">c) Use Reflection</label>
+    <label class="option"><input type="radio" name="q23" value="d">d) Increase heap size (-Xmx)</label>
+  </div>
+</div>
+
+<!-- 24 -->
+<div class="q" data-answer="a">
+  <div><strong>24.</strong> Which operations typically have amortized O(1) in dynamic array?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q24" value="a">a) append/push (adding to end) when doubling size</label>
+    <label class="option"><input type="radio" name="q24" value="b">b) deletion at arbitrary location</label>
+    <label class="option"><input type="radio" name="q24" value="c">c) insertion in the middle always</label>
+    <label class="option"><input type="radio" name="q24" value="d">d) random access always O(n)</label>
+  </div>
+</div>
+
+<!-- 25 -->
+<div class="q" data-answer="a">
+  <div><strong>25.</strong> Which of the following is an example of empirical validation of sorting stability?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q25" value="a">a) Running sort on data with equal keys and checking relative order</label>
+    <label class="option"><input type="radio" name="q25" value="b">b) Formal proof of stability</label>
+    <label class="option"><input type="radio" name="q25" value="c">c) Evaluation by Master theorem</label>
+    <label class="option"><input type="radio" name="q25" value="d">d) Worst-case analysis</label>
+  </div>
+</div>
+
+<!-- 26 -->
+<div class="q" data-answer="c">
+  <div><strong>26.</strong> What does "tombstone" do besides marking a deleted slot?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q26" value="a">a) Reduces load factor</label>
+    <label class="option"><input type="radio" name="q26" value="b">b) Immediately frees memory</label>
+    <label class="option"><input type="radio" name="q26" value="c">c) Allows further searches not to break when colliding</label>
+    <label class="option"><input type="radio" name="q26" value="d">d) Makes insert O(1) always</label>
+  </div>
+</div>
+
+<!-- 27 -->
+<div class="q" data-answer="a">
+  <div><strong>27.</strong> What is a loop invariant in proofs?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q27" value="a">a) A property true before each iteration</label>
+    <label class="option"><input type="radio" name="q27" value="b">b) Estimation of loop execution time</label>
+    <label class="option"><input type="radio" name="q27" value="c">c) Random order of iterations</label>
+    <label class="option"><input type="radio" name="q27" value="d">d) Final result after the loop</label>
+  </div>
+</div>
+
+<!-- 28 -->
+<div class="q" data-answer="b">
+  <div><strong>28.</strong> What kind of problems are convenient to check empirically?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q28" value="a">a) Theoretical proofs</label>
+    <label class="option"><input type="radio" name="q28" value="b">b) Performance and behavior on real inputs</label>
+    <label class="option"><input type="radio" name="q28" value="c">c) Syntax errors</label>
+    <label class="option"><input type="radio" name="q28" value="d">d) Logical invariants</label>
+  </div>
+</div>
+
+<!-- 29 -->
+<div class="q" data-answer="c">
+  <div><strong>29.</strong> If in recursion the problem size doesn't decrease, what happens?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q29" value="a">a) It quickly terminates</label>
+    <label class="option"><input type="radio" name="q29" value="b">b) It gets optimized by compiler</label>
+    <label class="option"><input type="radio" name="q29" value="c">c) Possible infinite recursion or no termination</label>
+    <label class="option"><input type="radio" name="q29" value="d">d) Program gives correct result faster</label>
+  </div>
+</div>
+
+<!-- 30 -->
+<div class="q" data-answer="b">
+  <div><strong>30.</strong> What does it mean that a problem is "bottom-dominated" in recursion tree?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q30" value="a">a) Main work at root level</label>
+    <label class="option"><input type="radio" name="q30" value="b">b) Main work at lower (leaf) levels</label>
+    <label class="option"><input type="radio" name="q30" value="c">c) Work evenly across all levels</label>
+    <label class="option"><input type="radio" name="q30" value="d">d) No work dominates</label>
+  </div>
+</div>
+
+<!-- 31 -->
+<div class="q" data-answer="a">
+  <div><strong>31.</strong> Which method is often used to reduce worst-case probability in QuickSort?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q31" value="a">a) Randomized pivot selection</label>
+    <label class="option"><input type="radio" name="q31" value="b">b) Always use first element</label>
+    <label class="option"><input type="radio" name="q31" value="c">c) Order array before sorting</label>
+    <label class="option"><input type="radio" name="q31" value="d">d) Never change pivot</label>
+  </div>
+</div>
+
+<!-- 32 -->
+<div class="q" data-answer="a">
+  <div><strong>32.</strong> What is "probe distance" in the context of open addressing?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q32" value="a">a) Number of steps/cells an element has moved from its ideal position</label>
+    <label class="option"><input type="radio" name="q32" value="b">b) Hash table size</label>
+    <label class="option"><input type="radio" name="q32" value="c">c) Number of collisions over table lifetime</label>
+    <label class="option"><input type="radio" name="q32" value="d">d) Number of entries in table</label>
+  </div>
+</div>
+
+<!-- 33 -->
+<div class="q" data-answer="b">
+  <div><strong>33.</strong> Which of the following is an "empirical" test for graph search algorithm?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q33" value="a">a) Proof of traversal correctness</label>
+    <label class="option"><input type="radio" name="q33" value="b">b) Measuring execution time on large real graphs</label>
+    <label class="option"><input type="radio" name="q33" value="c">c) Analysis by Master theorem</label>
+    <label class="option"><input type="radio" name="q33" value="d">d) Comparing lexicographic orders</label>
+  </div>
+</div>
+
+<!-- 34 -->
+<div class="q" data-answer="a">
+  <div><strong>34.</strong> Which of the following is a characteristic example of bottom-dominated recursion?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q34" value="a">a) Merge Sort, where many small calls at bottom sum up</label>
+    <label class="option"><input type="radio" name="q34" value="b">b) Finding maximum in array</label>
+    <label class="option"><input type="radio" name="q34" value="c">c) T(n)=T(n-1)+O(1)</label>
+    <label class="option"><input type="radio" name="q34" value="d">d) Constant-time recursion</label>
+  </div>
+</div>
+
+<!-- 35 -->
+<div class="q" data-answer="c">
+  <div><strong>35.</strong> Which method helps reduce bias in hashing with power-of-two table length?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q35" value="a">a) Reducing table size</label>
+    <label class="option"><input type="radio" name="q35" value="b">b) Increasing load factor</label>
+    <label class="option"><input type="radio" name="q35" value="c">c) Mixing bits before masking</label>
+    <label class="option"><input type="radio" name="q35" value="d">d) Using only high bits</label>
+  </div>
+</div>
+
+<!-- 36 -->
+<div class="q" data-answer="b">
+  <div><strong>36.</strong> What causes real time to differ on different machines running the same algorithm?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q36" value="a">a) Algorithm code changes by itself</label>
+    <label class="option"><input type="radio" name="q36" value="b">b) Hardware factors: caches, branch predictor, CPU frequencies, etc.</label>
+    <label class="option"><input type="radio" name="q36" value="c">c) Memory marking by programmer</label>
+    <label class="option"><input type="radio" name="q36" value="d">d) Nothing affects it</label>
+  </div>
+</div>
+
+<!-- 37 -->
+<div class="q" data-answer="a">
+  <div><strong>37.</strong> What does the term "aggregate method" mean in amortized analysis?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q37" value="a">a) Sum total cost of all operations and divide by their number</label>
+    <label class="option"><input type="radio" name="q37" value="b">b) Use only potential for estimation</label>
+    <label class="option"><input type="radio" name="q37" value="c">c) Analyze only worst case</label>
+    <label class="option"><input type="radio" name="q37" value="d">d) Divide operation into subprocesses</label>
+  </div>
+</div>
+
+<!-- 38 -->
+<div class="q" data-answer="c">
+  <div><strong>38.</strong> Which invariant is useful when proving binary search correctness before each iteration?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q38" value="a">a) Array changes statically</label>
+    <label class="option"><input type="radio" name="q38" value="b">b) First element is always less than target</label>
+    <label class="option"><input type="radio" name="q38" value="c">c) Target element, if exists, lies between low and high index</label>
+    <label class="option"><input type="radio" name="q38" value="d">d) Array has only positive numbers</label>
+  </div>
+</div>
+
+<!-- 39 -->
+<div class="q" data-answer="a">
+  <div><strong>39.</strong> Which of the following is a typical worst-case example for an algorithm sensitive to data layout?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q39" value="a">a) Already sorted array for QuickSort with bad pivot</label>
+    <label class="option"><input type="radio" name="q39" value="b">b) Random array for QuickSort with good pivot</label>
+    <label class="option"><input type="radio" name="q39" value="c">c) Nested loops only</label>
+    <label class="option"><input type="radio" name="q39" value="d">d) None of the above</label>
+  </div>
+</div>
+
+<!-- 40 -->
+<div class="q" data-answer="b">
+  <div><strong>40.</strong> What does Robin Hood hashing do when a new element has smaller probe distance than element in current cell?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q40" value="a">a) Skips insertion</label>
+    <label class="option"><input type="radio" name="q40" value="b">b) Swaps elements: "steals" position from less distant one</label>
+    <label class="option"><input type="radio" name="q40" value="c">c) Increases table size</label>
+    <label class="option"><input type="radio" name="q40" value="d">d) Always uses another hash</label>
+  </div>
+</div>
+
+<!-- 41 -->
+<div class="q" data-answer="a">
+  <div><strong>41.</strong> Which of the following is an example invariant for insertion sort?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q41" value="a">a) Left part is already sorted</label>
+    <label class="option"><input type="radio" name="q41" value="b">b) Right part contains only maximum elements</label>
+    <label class="option"><input type="radio" name="q41" value="c">c) All elements are equal</label>
+    <label class="option"><input type="radio" name="q41" value="d">d) Each element is in its final position</label>
+  </div>
+</div>
+
+<!-- 42 -->
+<div class="q" data-answer="b">
+  <div><strong>42.</strong> Which approach reduces StackOverflow probability at large recursion depths?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q42" value="a">a) Use tail recursion in Java without compiler optimization</label>
+    <label class="option"><input type="radio" name="q42" value="b">b) Rewrite recursion into iterative form with explicit stack</label>
+    <label class="option"><input type="radio" name="q42" value="c">c) Split task into smaller classes</label>
+    <label class="option"><input type="radio" name="q42" value="d">d) Use synchronized</label>
+  </div>
+</div>
+
+<!-- 43 -->
+<div class="q" data-answer="a">
+  <div><strong>43.</strong> What typically fixes amortized O(1) for ArrayList end insertions?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q43" value="a">a) Most insertions O(1), rare resizes are more expensive</label>
+    <label class="option"><input type="radio" name="q43" value="b">b) All insertions O(n)</label>
+    <label class="option"><input type="radio" name="q43" value="c">c) Insertions always O(log n)</label>
+    <label class="option"><input type="radio" name="q43" value="d">d) Insertions depend on GC</label>
+  </div>
+</div>
+
+<!-- 44 -->
+<div class="q" data-answer="c">
+  <div><strong>44.</strong> Which of the following is an example of empirical measurement for hash table?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q44" value="a">a) Proof of uniform distribution</label>
+    <label class="option"><input type="radio" name="q44" value="b">b) Symbolic analysis</label>
+    <label class="option"><input type="radio" name="q44" value="c">c) Measuring average probe sequence length on real keys</label>
+    <label class="option"><input type="radio" name="q44" value="d">d) Manual code review</label>
+  </div>
+</div>
+
+<!-- 45 -->
+<div class="q" data-answer="a">
+  <div><strong>45.</strong> What does "worst-case" mean in algorithms?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q45" value="a">a) Worst possible behavior in time/memory</label>
+    <label class="option"><input type="radio" name="q45" value="b">b) Average behavior</label>
+    <label class="option"><input type="radio" name="q45" value="c">c) Best behavior</label>
+    <label class="option"><input type="radio" name="q45" value="d">d) Empirical measurement</label>
+  </div>
+</div>
+
+<!-- 46 -->
+<div class="q" data-answer="b">
+  <div><strong>46.</strong> What is "theta" notation?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q46" value="a">a) Upper bound</label>
+    <label class="option"><input type="radio" name="q46" value="b">b) Exact asymptotic bound (both upper and lower)</label>
+    <label class="option"><input type="radio" name="q46" value="c">c) Lower bound</label>
+    <label class="option"><input type="radio" name="q46" value="d">d) Informal estimate</label>
+  </div>
+</div>
+
+<!-- 47 -->
+<div class="q" data-answer="a">
+  <div><strong>47.</strong> Which approach helps when testing sorting algorithm to evaluate cache performance?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q47" value="a">a) Run on data selected by length and access pattern, measure time/cache metrics</label>
+    <label class="option"><input type="radio" name="q47" value="b">b) Formal proof</label>
+    <label class="option"><input type="radio" name="q47" value="c">c) Measure only comparison count</label>
+    <label class="option"><input type="radio" name="q47" value="d">d) Use small tests only</label>
+  </div>
+</div>
+
+<!-- 48 -->
+<div class="q" data-answer="b">
+  <div><strong>48.</strong> Why sometimes use explicit stack instead of recursion?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q48" value="a">a) Because recursion is always slower</label>
+    <label class="option"><input type="radio" name="q48" value="b">b) To avoid StackOverflow and have memory control</label>
+    <label class="option"><input type="radio" name="q48" value="c">c) Because iterative code is easier to write</label>
+    <label class="option"><input type="radio" name="q48" value="d">d) To improve branch prediction</label>
+  </div>
+</div>
+
+<!-- 49 -->
+<div class="q" data-answer="a">
+  <div><strong>49.</strong> Which option describes "divide and conquer" approach?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q49" value="a">a) Divide problem into subproblems, solve them, combine solutions</label>
+    <label class="option"><input type="radio" name="q49" value="b">b) Always solve problem iteratively</label>
+    <label class="option"><input type="radio" name="q49" value="c">c) Use greedy algorithm</label>
+    <label class="option"><input type="radio" name="q49" value="d">d) Estimate only constants</label>
+  </div>
+</div>
+
+<!-- 50 -->
+<div class="q" data-answer="c">
+  <div><strong>50.</strong> What is typically checked in empirical test of open addressing hash table?</div>
+  <div class="opts">
+    <label class="option"><input type="radio" name="q50" value="a">a) Only theoretical complexity</label>
+    <label class="option"><input type="radio" name="q50" value="b">b) Only operation correctness without measurements</label>
+    <label class="option"><input type="radio" name="q50" value="c">c) Average probe sequence length, load factor impact, and deletion behavior</label>
+    <label class="option"><input type="radio" name="q50" value="d">d) Number of code lines</label>
+  </div>
+</div>
+
+    </form>
+
+    <div class="controls">
+      <button id="check">Check</button>
+      <button id="showAnswers" class="secondary">Show Answers</button>
+      <button id="reset" class="secondary">Reset</button>
+    </div>
+
+    <div id="results" class="results hidden"></div>
+    <div id="answerKey" class="answer-key hidden small"></div>
+
+    <footer>Automatically created — 50 questions on algorithms and data structures.</footer>
+  </div>
+
+  <script>
+    const form = document.getElementById('quiz');
+    const checkBtn = document.getElementById('check');
+    const resetBtn = document.getElementById('reset');
+    const showBtn = document.getElementById('showAnswers');
+    const results = document.getElementById('results');
+    const answerKey = document.getElementById('answerKey');
+
+    function grade(){
+      const qs = Array.from(document.querySelectorAll('.q'));
+      let correct=0, total=qs.length;
+      let details = [];
+      qs.forEach((q, idx)=>{
+        const name = 'q'+(idx+1);
+        const ans = q.getAttribute('data-answer');
+        const checked = form.elements[name] && form.elements[name].value;
+        const user = (Array.from(form.elements[name]||[]).find(r=>r.checked)||{}).value || null;
+        const isCorrect = (user === ans);
+        if(isCorrect) correct++;
+        details.push({i:idx+1, user, ans, isCorrect});
+        q.classList.remove('highlight-correct','highlight-wrong');
+        if(user){
+          if(isCorrect) q.classList.add('highlight-correct'); else q.classList.add('highlight-wrong');
+        }
+      });
+      results.classList.remove('hidden');
+      results.innerHTML = `<strong>Result:</strong> ${correct} / ${total} (${Math.round(correct/total*100)}%)`;
+      // build short feedback
+      const wrongs = details.filter(d=>!d.isCorrect);
+      if(wrongs.length>0){
+        results.innerHTML += `<div class=\"small\">Errors: ${wrongs.length}. Click "Show Answers" to view key.</div>`;
+      } else {
+        results.innerHTML += `<div class=\"small\">Excellent! All answers are correct or you didn't miss anything.</div>`;
+      }
+    }
+
+    function buildAnswerKey(){
+      const qs = Array.from(document.querySelectorAll('.q'));
+      const parts = qs.map((q,idx)=>{
+        const a = q.getAttribute('data-answer');
+        return `${idx+1}: ${a}`;
+      });
+      answerKey.textContent = parts.join(' | ');
+    }
+
+    checkBtn.addEventListener('click', (e)=>{e.preventDefault(); grade();});
+    resetBtn.addEventListener('click', (e)=>{e.preventDefault(); form.reset(); 
+      document.querySelectorAll('.q').forEach(q => {
+        q.classList.remove('highlight-correct', 'highlight-wrong');
+      });
+      results.classList.add('hidden'); 
+      answerKey.classList.add('hidden');
+    });
+    showBtn.addEventListener('click', (e)=>{e.preventDefault(); buildAnswerKey(); answerKey.classList.toggle('hidden'); answerKey.classList.toggle('small');});
+
+    // ensure radio groups behave in older browsers
+    (function(){ /* no-op */ })();
+  </script>
+</body>
+</html>

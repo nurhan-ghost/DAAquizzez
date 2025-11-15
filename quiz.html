@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lecture 7 – Drag & Drop Quiz</title>
+<style>
+body {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+  font-family: Consolas, monospace;
+  margin: 20px;
+}
+h2 { color: #00bfff; }
+.code-block {
+  background: #2b2b2b;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  white-space: pre;
+}
+.drop {
+  display: inline-block;
+  min-width: 100px;
+  border: 1px dashed #888;
+  border-radius: 4px;
+  padding: 2px 6px;
+  margin: 0 2px;
+}
+.option {
+  background: #333;
+  border: 1px solid #666;
+  border-radius: 5px;
+  padding: 4px 8px;
+  margin: 4px;
+  display: inline-block;
+  cursor: grab;
+}
+.option.dragging { opacity: 0.5; }
+.correct { background: #006400 !important; color: #fff; }
+.incorrect { background: #8b0000 !important; color: #fff; }
+button {
+  background: #00bfff;
+  border: none;
+  color: #fff;
+  padding: 8px 16px;
+  margin-top: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.result {
+  margin-top: 15px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h1>Lecture 7 – SCC, Topological Sort, Shortest Paths in DAG</h1>
+
+<!-- Q1 -->
+<h2>1. Kosaraju’s Algorithm – DFS Fill Order</h2>
+<div class="code-block">
+void fillOrder(int v, boolean[] visited, Stack&lt;Integer&gt; stack, List&lt;List&lt;Integer&gt;&gt; adj) {<br>
+&nbsp;&nbsp;visited[v] = true;<br>
+&nbsp;&nbsp;for (int u : adj.get(v)) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if (<span class="drop" data-answer="!visited[u]">___</span>) fillOrder(u, visited, stack, adj);<br>
+&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;stack.<span class="drop" data-answer="push(v)">___</span>;<br>
+}
+</div>
+<div>
+<div class="option">!visited[u]</div>
+<div class="option">visited[u]</div>
+<div class="option">push(v)</div>
+<div class="option">pop(v)</div>
+</div>
+
+<!-- Q2 -->
+<h2>2. Transpose Graph – SCC Step 2</h2>
+<div class="code-block">
+List&lt;List&lt;Integer&gt;&gt; transposeGraph(List&lt;List&lt;Integer&gt;&gt; adj) {<br>
+&nbsp;&nbsp;int n = adj.size();<br>
+&nbsp;&nbsp;List&lt;List&lt;Integer&gt;&gt; tr = new ArrayList&lt;&gt;();<br>
+&nbsp;&nbsp;for (int i = 0; i &lt; n; i++) tr.add(new ArrayList&lt;&gt;());<br>
+&nbsp;&nbsp;for (int v = 0; v &lt; n; v++) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;for (int u : adj.get(v)) tr.get(<span class="drop" data-answer="u">___</span>).add(v);<br>
+&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;return tr;<br>
+}
+</div>
+<div>
+<div class="option">u</div>
+<div class="option">v</div>
+<div class="option">adj[u]</div>
+<div class="option">adj[v]</div>
+</div>
+
+<!-- Q3 -->
+<h2>3. Tarjan’s Algorithm – Low Link Update</h2>
+<div class="code-block">
+if (!visited[u]) {<br>
+&nbsp;&nbsp;dfs(u);<br>
+&nbsp;&nbsp;low[v] = Math.min(low[v], <span class="drop" data-answer="low[u]">___</span>);<br>
+} else if (onStack[u]) {<br>
+&nbsp;&nbsp;low[v] = Math.min(low[v], <span class="drop" data-answer="disc[u]">___</span>);<br>
+}
+</div>
+<div>
+<div class="option">low[u]</div>
+<div class="option">disc[u]</div>
+<div class="option">u</div>
+<div class="option">low[v]</div>
+</div>
+
+<!-- Q4 -->
+<h2>4. Topological Sort (DFS-based)</h2>
+<div class="code-block">
+void topologicalSortUtil(int v, boolean[] visited, Stack&lt;Integer&gt; stack, List&lt;List&lt;Integer&gt;&gt; adj) {<br>
+&nbsp;&nbsp;visited[v] = true;<br>
+&nbsp;&nbsp;for (int u : adj.get(v))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if (<span class="drop" data-answer="!visited[u]">___</span>) topologicalSortUtil(u, visited, stack, adj);<br>
+&nbsp;&nbsp;stack.<span class="drop" data-answer="push(v)">___</span>;<br>
+}
+</div>
+<div>
+<div class="option">!visited[u]</div>
+<div class="option">visited[u]</div>
+<div class="option">push(v)</div>
+<div class="option">add(v)</div>
+</div>
+
+<!-- Q5 -->
+<h2>5. Kahn’s Algorithm – In-degree Update</h2>
+<div class="code-block">
+for (int u : adj.get(v)) {<br>
+&nbsp;&nbsp;inDegree[u]--;<br>
+&nbsp;&nbsp;if (<span class="drop" data-answer="inDegree[u] == 0">___</span>) q.add(u);<br>
+}
+</div>
+<div>
+<div class="option">inDegree[u] == 0</div>
+<div class="option">inDegree[u] != 0</div>
+<div class="option">inDegree[v] == 0</div>
+<div class="option">q.isEmpty()</div>
+</div>
+
+<!-- Q6 -->
+<h2>6. Shortest Path in DAG – Relaxation Step</h2>
+<div class="code-block">
+if (dist[u] + w &lt; <span class="drop" data-answer="dist[v]">___</span>) {<br>
+&nbsp;&nbsp;dist[v] = dist[u] + <span class="drop" data-answer="w">___</span>;<br>
+}
+</div>
+<div>
+<div class="option">dist[v]</div>
+<div class="option">dist[u]</div>
+<div class="option">w</div>
+<div class="option">v</div>
+</div>
+
+<!-- Q7 -->
+<h2>7. DAG Shortest Paths – Topological Order Usage</h2>
+<div class="code-block">
+while (!stack.isEmpty()) {<br>
+&nbsp;&nbsp;int u = stack.<span class="drop" data-answer="pop()">___</span>;<br>
+&nbsp;&nbsp;if (dist[u] != INF) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;for (Edge e : adj.get(u))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (dist[u] + e.w &lt; dist[e.v]) dist[e.v] = dist[u] + e.w;<br>
+&nbsp;&nbsp;}<br>
+}
+</div>
+<div>
+<div class="option">pop()</div>
+<div class="option">push()</div>
+<div class="option">peek()</div>
+<div class="option">top()</div>
+</div>
+
+<!-- Q8 -->
+<h2>8. Combined: Print SCC Components</h2>
+<div class="code-block">
+while (!stack.isEmpty()) {<br>
+&nbsp;&nbsp;int v = stack.pop();<br>
+&nbsp;&nbsp;if (!visited[v]) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dfsTranspose(v);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;System.out.<span class="drop" data-answer="println()">___</span>("");<br>
+&nbsp;&nbsp;}<br>
+}
+</div>
+<div>
+<div class="option">print()</div>
+<div class="option">println()</div>
+<div class="option">printf()</div>
+<div class="option">write()</div>
+</div>
+
+<button onclick="checkAnswers()">Проверить все</button>
+<div id="result" class="result"></div>
+
+<script>
+const drops = document.querySelectorAll('.drop');
+const options = document.querySelectorAll('.option');
+
+options.forEach(opt => {
+  opt.draggable = true;
+  opt.addEventListener('dragstart', e => {
+    opt.classList.add('dragging');
+    e.dataTransfer.setData('text/plain', opt.textContent);
+  });
+  opt.addEventListener('dragend', () => opt.classList.remove('dragging'));
+});
+
+drops.forEach(drop => {
+  drop.addEventListener('dragover', e => e.preventDefault());
+  drop.addEventListener('drop', e => {
+    e.preventDefault();
+    drop.textContent = e.dataTransfer.getData('text/plain');
+  });
+});
+
+function checkAnswers() {
+  let correct = 0;
+  drops.forEach(drop => {
+    const ans = drop.dataset.answer.trim();
+    if (drop.textContent.trim() === ans) {
+      drop.classList.add('correct');
+      drop.classList.remove('incorrect');
+      correct++;
+    } else {
+      drop.classList.add('incorrect');
+      drop.classList.remove('correct');
+    }
+  });
+  const percent = Math.round((correct / drops.length) * 100);
+  document.getElementById('result').textContent = `Результат: ${correct}/${drops.length} (${percent}%)`;
+}
+</script>
+
+</body>
+</html>
